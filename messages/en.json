@@ -10,12 +10,12 @@
   },
   "footer": {
     "cta": "Want to chat?",
-    "text": "Message me on WhatsApp and we can talk it over. If you'd like to know me better first, my resume is here too.",
+    "button": "Send me an email",
+    "text": "Send me an email and we can talk it over. If you'd like to know me better first, my resume is here too.",
     "rights": "All rights reserved."
   },
   "home": {
     "role": "UI/UX designer and front-end developer",
-    "cta": "Message me on WhatsApp",
     "resume": "Resume",
     "trusted": "I've worked with",
     "photoAlt": "Portrait of Nícolas Malachias",
@@ -63,8 +63,8 @@
     "subtitle": "About me",
     "photoAlt": "Nícolas Malachias at dusk, at a countryside restaurant",
     "available": "Available",
-    "bio": "Hey 👋, I have a degree in Systems Analysis and Development and currently work across front-end and UX/UI.",
-    "bio2": "I build websites as a freelancer and have delivered 3+ end-to-end projects that improved retention and credibility for my clients :)",
+    "bio": "Hey! I'm a UI/UX designer and developer, creating websites, landing pages and simple SaaS products for startups, small businesses and agencies.",
+    "bio2": "Currently at CI&T, designing vw.com for the US market. On freelance projects, I develop in Next.js myself, so every page is designed with the build already in mind.",
     "stats": {
       "experience": "Years of experience",
       "projects": "Projects delivered",

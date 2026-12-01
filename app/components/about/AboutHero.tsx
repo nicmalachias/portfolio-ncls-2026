@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { BsGithub, BsWhatsapp } from "react-icons/bs";
+import { BsGithub } from "react-icons/bs";
 import { FaLinkedinIn } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import { useTranslations } from "next-intl";
@@ -14,7 +14,6 @@ import AboutImage from "@/public/images/about.jpg";
 import { ease, socials, stats } from "./data";
 
 const socialIcons: Record<string, React.ReactNode> = {
-  WhatsApp: <BsWhatsapp aria-hidden="true" />,
   LinkedIn: <FaLinkedinIn aria-hidden="true" />,
   "E-mail": <HiOutlineMail aria-hidden="true" />,
   GitHub: <BsGithub aria-hidden="true" />,
@@ -63,9 +62,12 @@ export function AboutHero() {
           </h1>
 
           <div className="max-w-[46ch] lg:pt-4">
-            <div className="text-base leading-relaxed text-muted-foreground md:text-lg">
+            <div className="space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
               <WordsStagger delay={0.35} stagger={0.02} speed={0.5}>
-                {`${t("bio")} ${t("bio2")}`}
+                {t("bio")}
+              </WordsStagger>
+              <WordsStagger delay={0.85} stagger={0.02} speed={0.5}>
+                {t("bio2")}
               </WordsStagger>
             </div>
             <motion.ul
