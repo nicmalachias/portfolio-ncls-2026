@@ -115,9 +115,8 @@ export function getTimeline(locale: string) {
 }
 
 export const socials = [
-  { href: "https://wa.me/5512988770308", label: "WhatsApp" },
   { href: "https://www.linkedin.com/in/nicolas-malachias/", label: "LinkedIn" },
-  { href: "mailto:nicolasmalaquias2015@gmail.com", label: "E-mail" },
+  { href: "mailto:nicmalachias@gmail.com", label: "E-mail" },
   { href: "https://github.com/nicmalachias", label: "GitHub" },
 ];
 

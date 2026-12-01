@@ -1,13 +1,14 @@
-import { BsTwitterX } from "react-icons/bs";
 import { FaLinkedinIn } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
-import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { ArrowUpRight, Mail } from "lucide-react";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { Button } from "@/app/components/ui/button";
-import { RESUME_URL, WHATSAPP_URL } from "@/app/components/home/links";
+import { EMAIL, RESUME_URL } from "@/app/components/home/links";
 import { FooterDecoration } from "./FooterDecoration";
 import { BackToTopButton } from "./BackToTopButton";
+
+const outlineOnDark =
+  "border-white/25 bg-transparent text-white shadow-none hover:bg-white/10 hover:text-white dark:border-white/25 dark:bg-transparent dark:hover:bg-white/10";
 
 export const Footer = () => {
   const t = useTranslations("footer");
@@ -27,16 +28,16 @@ export const Footer = () => {
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button asChild size="pill">
-              <a href={WHATSAPP_URL} target="_blank" rel="noreferrer">
-                <MessageCircle aria-hidden="true" />
-                {th("cta")}
+              <a href={`mailto:${EMAIL}`}>
+                <Mail aria-hidden="true" />
+                {t("button")}
               </a>
             </Button>
             <Button
               asChild
               variant="outline"
               size="pill"
-              className="border-white/25 bg-transparent text-white shadow-none hover:bg-white/10 hover:text-white dark:border-white/25 dark:bg-transparent dark:hover:bg-white/10"
+              className={outlineOnDark}
             >
               <a
                 href={RESUME_URL[locale === "en" ? "en" : "pt"]}
@@ -47,33 +48,16 @@ export const Footer = () => {
                 <ArrowUpRight aria-hidden="true" />
               </a>
             </Button>
-          </div>
-          <div className="mt-10 flex items-center gap-6 text-2xl text-white/40">
-            <a
-              href="mailto:nicolasmalaquias2015@gmail.com"
-              className="hover:text-primary transition-colors duration-300"
-              aria-label="Email"
-            >
-              <HiOutlineMail />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/nicolas-malachias/"
-              className="hover:text-primary transition-colors duration-300"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="LinkedIn"
-            >
-              <FaLinkedinIn />
-            </a>
-            <a
-              href="https://twitter.com/nicmalachias"
-              className="hover:text-primary transition-colors duration-300"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Twitter"
-            >
-              <BsTwitterX />
-            </a>
+            <Button asChild variant="outline" size="pill" className={outlineOnDark}>
+              <a
+                href="https://www.linkedin.com/in/nicolas-malachias/"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <FaLinkedinIn aria-hidden="true" />
+                LinkedIn
+              </a>
+            </Button>
           </div>
         </div>
 

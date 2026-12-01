@@ -128,7 +128,7 @@ export const MenuModal = ({ isOpen, setIsOpen }: MenuModalProps) => {
                 <FaLinkedinIn className="h-5 w-5" />
               </a>
               <a
-                href="mailto:nicolasmalaquias2015@gmail.com"
+                href="mailto:nicmalachias@gmail.com"
                 className="text-muted hover:text-primary transition-colors duration-300"
               >
                 <HiOutlineMail className="h-5 w-5" />
