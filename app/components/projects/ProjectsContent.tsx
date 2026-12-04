@@ -49,7 +49,7 @@ export function ProjectsContent({ projects }: { projects: Project[] }) {
           >
             {t("label")}
           </motion.p>
-          <h1 className="mt-4 flex items-start font-Wulkan text-[clamp(3rem,7vw,6rem)] leading-none tracking-[-0.02em] md:mt-6">
+          <h1 className="mt-4 flex items-start font-display text-[clamp(3rem,7vw,6rem)] leading-none tracking-[-0.02em] md:mt-6">
             <motion.span
               initial={{ opacity: 0, y: "40%" }}
               animate={{ opacity: 1, y: "0%" }}
@@ -63,7 +63,7 @@ export function ProjectsContent({ projects }: { projects: Project[] }) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.5 }}
-                className="ml-2 mt-[0.3em] font-Poppins text-base font-medium tracking-normal text-primary md:text-xl"
+                className="ml-2 mt-[0.3em] font-sans text-base font-medium tracking-normal text-primary md:text-xl"
               >
                 {String(projects.length).padStart(2, "0")}
               </motion.sup>

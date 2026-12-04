@@ -52,7 +52,7 @@ export function AboutHero() {
         </motion.p>
 
         <div className="mt-4 flex flex-col gap-8 md:mt-6 lg:flex-row lg:items-start lg:justify-between lg:gap-16">
-          <h1 className="font-Wulkan text-[clamp(3rem,8vw,7rem)] leading-[0.95] tracking-[-0.02em]">
+          <h1 className="font-display text-[clamp(3rem,8vw,7rem)] leading-[0.95] tracking-[-0.02em]">
             <motion.span {...titleLine(0)} className="block">
               {t("aboutTitle")}
             </motion.span>
@@ -136,7 +136,7 @@ export function AboutHero() {
               <dt className="text-sm text-muted-foreground md:text-base">
                 {t(`stats.${stat.key}` as StatKey)}
               </dt>
-              <dd className="font-Wulkan text-[clamp(2.5rem,6vw,5rem)] leading-none text-primary">
+              <dd className="font-display text-[clamp(2.5rem,6vw,5rem)] leading-none text-primary">
                 {stat.value}
               </dd>
             </motion.div>

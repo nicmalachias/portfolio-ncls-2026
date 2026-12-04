@@ -20,8 +20,11 @@ export function FooterReveal({ children }: { children: React.ReactNode }) {
     <>
       {/* Spacer that pushes content tall enough to scroll past the footer */}
       <div style={{ height }} aria-hidden="true" />
-      {/* Footer pinned at bottom, behind the content layer */}
-      <div ref={ref} className="fixed bottom-0 left-0 right-0 z-0">
+      {/* Footer pinned at the bottom, above the page: it fades itself in as the page ends */}
+      <div
+        ref={ref}
+        className="pointer-events-none fixed bottom-0 left-0 right-0 z-30"
+      >
         {children}
       </div>
     </>

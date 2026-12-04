@@ -29,7 +29,7 @@ function Client({
     <div className="flex h-16 items-center gap-3 md:gap-4">
       {children}
       <div className="leading-tight">
-        <p className="font-Wulkan text-xl md:text-3xl">{name}</p>
+        <p className="font-display text-xl md:text-3xl">{name}</p>
         <p className="mt-1 text-xs text-muted-foreground">{via}</p>
       </div>
     </div>

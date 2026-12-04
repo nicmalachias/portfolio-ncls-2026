@@ -43,7 +43,7 @@ export function AboutTimeline() {
           <p className="text-sm font-medium text-primary md:text-base">
             {t("timelineLabel")}
           </p>
-          <h2 className="mt-3 font-Wulkan text-[clamp(2.25rem,4.2vw,3.75rem)] leading-none">
+          <h2 className="mt-3 font-display text-[clamp(2.25rem,4.2vw,3.75rem)] leading-none">
             {t("timelineTitle")}
           </h2>
           <Button asChild size="pill" className="mt-8">
@@ -73,7 +73,7 @@ export function AboutTimeline() {
               <AccordionTrigger className="group items-center gap-6 rounded-none py-6 hover:no-underline md:py-8 [&>svg]:size-5">
                 <span className="flex flex-1 flex-col gap-2 md:flex-row md:items-baseline md:justify-between md:gap-6">
                   <span>
-                    <span className="block font-Wulkan text-2xl leading-tight transition-colors group-hover:text-primary md:text-[2rem]">
+                    <span className="block font-display text-2xl leading-tight transition-colors group-hover:text-primary md:text-[2rem]">
                       {role.title}
                     </span>
                     <span className="mt-1 block text-sm font-normal text-muted-foreground md:text-base">

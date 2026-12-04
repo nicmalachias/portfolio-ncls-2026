@@ -16,7 +16,7 @@ export function HomeIntro() {
       <DotGrid className="absolute -left-10 top-10 hidden h-64 w-64 text-primary/50 md:block" />
       <DotGrid className="absolute -right-10 bottom-10 hidden h-64 w-64 text-primary/50 md:block" />
       <div className="container relative mx-auto flex flex-col items-center px-6 py-24 text-center md:py-40 lg:px-8">
-        <h2 className="max-w-[16ch] font-Wulkan text-[clamp(2.5rem,6.5vw,5.5rem)] leading-[1.05] tracking-[-0.02em] text-balance">
+        <h2 className="max-w-[16ch] font-display text-[clamp(2.5rem,6.5vw,5.5rem)] leading-[1.05] tracking-[-0.02em] text-balance">
           <WordsStagger
             inView
             stagger={0.06}

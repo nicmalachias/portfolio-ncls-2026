@@ -230,7 +230,7 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
             [&_.ProseMirror]:leading-relaxed
             [&_.ProseMirror_p]:mb-3
             [&_.ProseMirror_h1]:text-primary [&_.ProseMirror_h1]:text-3xl [&_.ProseMirror_h1]:font-semibold [&_.ProseMirror_h1]:mb-4 [&_.ProseMirror_h1]:mt-2
-            [&_.ProseMirror_h2]:font-Wulkan [&_.ProseMirror_h2]:text-3xl [&_.ProseMirror_h2]:leading-tight [&_.ProseMirror_h2]:font-normal [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_h2]:mt-6
+            [&_.ProseMirror_h2]:font-display [&_.ProseMirror_h2]:text-3xl [&_.ProseMirror_h2]:leading-tight [&_.ProseMirror_h2]:font-normal [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_h2]:mt-6
             [&_.ProseMirror_h3]:text-primary [&_.ProseMirror_h3]:text-lg [&_.ProseMirror_h3]:font-medium [&_.ProseMirror_h3]:mb-2 [&_.ProseMirror_h3]:mt-4
             [&_.ProseMirror_strong]:font-semibold
             [&_.ProseMirror_blockquote]:border-l-2 [&_.ProseMirror_blockquote]:border-primary [&_.ProseMirror_blockquote]:pl-4 [&_.ProseMirror_blockquote]:italic [&_.ProseMirror_blockquote]:text-muted-foreground

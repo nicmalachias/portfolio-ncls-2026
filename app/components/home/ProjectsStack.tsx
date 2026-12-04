@@ -80,7 +80,7 @@ function StackCard({
             )}
           </div>
           <div>
-            <h3 className="max-w-[16ch] font-Wulkan text-[clamp(1.875rem,3.4vw,3.25rem)] leading-[1.04] text-balance">
+            <h3 className="max-w-[16ch] font-display text-[clamp(1.875rem,3.4vw,3.25rem)] leading-[1.04] text-balance">
               {project.title}
             </h3>
             {text && (

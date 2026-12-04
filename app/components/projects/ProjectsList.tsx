@@ -79,10 +79,10 @@ export function ProjectsList({ projects }: { projects: Project[] }) {
                 </span>
 
                 <span className="min-w-0">
-                  <span className="block font-Wulkan text-xl leading-tight text-balance lg:hidden">
+                  <span className="block font-display text-xl leading-tight text-balance lg:hidden">
                     {project.title}
                   </span>
-                  <TextRoll className="hidden font-Wulkan text-[clamp(1.5rem,2.5vw,2.5rem)] leading-[1.15] lg:block">
+                  <TextRoll className="hidden font-display text-[clamp(1.5rem,2.5vw,2.5rem)] leading-[1.15] lg:block">
                     {project.title}
                   </TextRoll>
                   <span className="mt-2 flex flex-wrap gap-2 lg:hidden">

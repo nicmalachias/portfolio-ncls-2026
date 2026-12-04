@@ -12,10 +12,19 @@
     "cta": "Vamos conversar?",
     "button": "Enviar e-mail",
     "text": "Me manda um e-mail pra gente trocar uma ideia. Se quiser me conhecer melhor antes, o currículo está aqui também.",
-    "rights": "Todos os direitos reservados."
+    "rights": "Todos os direitos reservados.",
+    "backToTop": "Voltar ao topo",
+    "copied": "E-mail copiado",
+    "copyEmail": "Copiar e-mail"
   },
   "home": {
     "role": "Designer UI/UX e desenvolvedor front-end",
+    "headlineLead": "Sou o",
+    "headlineName": "Nícolas,",
+    "headlineRest": "um designer que",
+    "headlineAccent": "constrói.",
+    "subhead": "Ajudo startups e pequenos negócios a lançar sites e produtos SaaS, do primeiro rascunho ao código final.",
+    "contact": "Entrar em contato",
     "resume": "Currículo",
     "trusted": "Já trabalhei com",
     "photoAlt": "Retrato de Nícolas Malachias",
@@ -36,6 +45,22 @@
     "seeProjects": "Ver projetos",
     "introTitle": "Design e código, do começo ao fim.",
     "introText": "Trabalho com pequenas e médias empresas que precisam de um site construído com cuidado, e com agências que precisam de um designer que também escreve código.",
+    "statsTitle": "Na prática",
+    "processTitle": "Como eu trabalho",
+    "process": {
+      "sketch": {
+        "title": "Rascunho",
+        "text": "A gente conversa, eu entendo o que você precisa e rabisco as primeiras ideias."
+      },
+      "design": {
+        "title": "Design",
+        "text": "Desenho as telas no Figma e a gente ajusta junto até ficar do seu jeito."
+      },
+      "code": {
+        "title": "Código",
+        "text": "Eu mesmo desenvolvo em Next.js e coloco no ar."
+      }
+    },
     "introCta": "Mais sobre mim"
   },
   "projectsList": {

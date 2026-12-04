@@ -26,7 +26,7 @@ export function ProjectDetailContent({
   if (!project) {
     return (
       <section className="container mx-auto flex min-h-[60svh] flex-col items-center justify-center gap-8 px-6 text-center lg:px-8">
-        <h1 className="font-Wulkan text-[clamp(2.5rem,6vw,4.5rem)] leading-none">
+        <h1 className="font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none">
           {t("notFound")}
         </h1>
         <Button asChild size="pill">

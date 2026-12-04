@@ -1,7 +1,6 @@
 import { Preloader } from "@/app/components/home/Preloader";
-import { HomeHero } from "@/app/components/home/HomeHero";
+import { HomeHeroStatement } from "@/app/components/home/HomeHeroStatement";
 import { HomeClients } from "@/app/components/home/HomeClients";
-import { HomeIntro } from "@/app/components/home/HomeIntro";
 import { HomeProjects } from "@/app/components/home/HomeProjects";
 import { getProjects } from "@/app/lib/getProjects";
 
@@ -14,9 +13,8 @@ export default async function Home() {
   return (
     <>
       <Preloader />
-      <HomeHero />
+      <HomeHeroStatement />
       <HomeClients />
-      <HomeIntro />
       <HomeProjects projects={projects} />
     </>
   );

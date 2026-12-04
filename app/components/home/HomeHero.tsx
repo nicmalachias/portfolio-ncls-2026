@@ -21,7 +21,7 @@ function NameLines({ delay }: { delay: number }) {
     transition: { duration: 1.1, ease, delay: delay + order * 0.12 },
   });
   return (
-    <span className="flex h-full w-full flex-col justify-end pb-[3%] font-Wulkan text-[clamp(4rem,15.2vw,14.5rem)] leading-[0.84] tracking-[-0.02em]">
+    <span className="flex h-full w-full flex-col justify-end pb-[3%] font-display text-[clamp(4rem,15.2vw,14.5rem)] leading-[0.84] tracking-[-0.02em]">
       <motion.span {...line(0)} className="block self-start">
         Nícolas
       </motion.span>

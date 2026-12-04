@@ -92,7 +92,7 @@ export function ProjectHero({
           )}
         </motion.div>
 
-        <h1 className="mt-5 max-w-[20ch] font-Wulkan text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] tracking-[-0.02em] text-balance">
+        <h1 className="mt-5 max-w-[20ch] font-display text-[clamp(2.5rem,6vw,5rem)] leading-[1.02] tracking-[-0.02em] text-balance">
           <WordsStagger delay={0.25} stagger={0.06} speed={0.6}>
             {project.title}
           </WordsStagger>
