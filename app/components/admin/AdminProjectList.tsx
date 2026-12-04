@@ -1,11 +1,13 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, Pencil, Plus, RotateCw, Trash2 } from "lucide-react";
+import { Archive, ArchiveRestore, ArrowUpRight, Pencil, Plus, RotateCw, Trash2 } from "lucide-react";
 import { Badge } from "@/app/components/ui/badge";
 import { Button } from "@/app/components/ui/button";
+import { cn } from "@/app/utils/cn";
 import type { Project } from "@/app/types/projects";
 
 const ease = [0.16, 1, 0.3, 1] as const;
@@ -24,7 +26,11 @@ interface AdminProjectListProps {
   onNew: () => void;
   onEdit: (project: Project) => void;
   onDelete: (project: Project) => void;
+  onArchive: (project: Project) => void;
+  onRestore: (project: Project) => void;
 }
+
+type Tab = "published" | "archived";
 
 export function AdminProjectList({
   projects,
@@ -34,7 +40,14 @@ export function AdminProjectList({
   onNew,
   onEdit,
   onDelete,
+  onArchive,
+  onRestore,
 }: AdminProjectListProps) {
+  const [tab, setTab] = useState<Tab>("published");
+  const published = projects.filter((p) => !p.archived);
+  const archived = projects.filter((p) => p.archived);
+  const visible = tab === "archived" ? archived : published;
+
   return (
     <>
       {/* Heading */}
@@ -64,7 +77,7 @@ export function AdminProjectList({
                 transition={{ duration: 0.8, delay: 0.3 }}
                 className="ml-2 mt-[0.3em] font-Poppins text-base font-medium tracking-normal text-primary md:text-xl"
               >
-                {String(projects.length).padStart(2, "0")}
+                {String(visible.length).padStart(2, "0")}
               </motion.sup>
             )}
           </h1>
@@ -79,6 +92,32 @@ export function AdminProjectList({
             </Button>
           </motion.div>
         </div>
+
+        {status === "ready" && (projects.length > 0) && (
+          <div role="tablist" aria-label="Filtrar projetos" className="mt-10 inline-flex rounded-full border border-border p-1">
+            {([
+              ["published", "No site", published.length],
+              ["archived", "Arquivados", archived.length],
+            ] as const).map(([value, label, count]) => (
+              <button
+                key={value}
+                type="button"
+                role="tab"
+                aria-selected={tab === value}
+                onClick={() => setTab(value)}
+                className={cn(
+                  "flex h-9 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors duration-300",
+                  tab === value
+                    ? "bg-primary text-primary-foreground"
+                    : "text-muted-foreground hover:text-foreground"
+                )}
+              >
+                {label}
+                <span className="tabular-nums opacity-70">{count}</span>
+              </button>
+            ))}
+          </div>
+        )}
       </section>
 
       <section className="container mx-auto px-6 pb-24 md:pb-32 lg:px-8">
@@ -117,13 +156,26 @@ export function AdminProjectList({
           </div>
         )}
 
-        {status === "ready" && projects.length > 0 && (
+        {status === "ready" && projects.length > 0 && visible.length === 0 && (
+          <div className="border-t border-border py-24 text-center">
+            <p className="font-Wulkan text-3xl text-muted-foreground">
+              {tab === "archived" ? "Nada arquivado" : "Nenhum projeto no site"}
+            </p>
+            {tab === "archived" && (
+              <p className="mx-auto mt-3 max-w-[40ch] text-sm text-muted-foreground">
+                Projetos arquivados saem do site e ficam guardados aqui.
+              </p>
+            )}
+          </div>
+        )}
+
+        {status === "ready" && visible.length > 0 && (
           <ul className="border-t border-border">
-            {projects.map((project, index) => {
+            {visible.map((project, index) => {
               const year = project.createdAt ? new Date(project.createdAt).getFullYear() : null;
               return (
                 <motion.li
-                  key={project.id}
+                  key={`${tab}-${project.id}`}
                   initial={{ opacity: 0, y: 16 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.6, ease, delay: Math.min(index, 8) * 0.04 }}
@@ -145,7 +197,10 @@ export function AdminProjectList({
                         alt=""
                         fill
                         sizes="7rem"
-                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        className={cn(
+                          "object-cover transition-transform duration-500 group-hover:scale-105",
+                          project.archived && "grayscale opacity-60"
+                        )}
                       />
                     )}
                   </button>
@@ -177,21 +232,23 @@ export function AdminProjectList({
                   </span>
 
                   <div className="flex items-center gap-1.5">
-                    <Button
-                      variant="outline"
-                      size="icon"
-                      asChild
-                      className="hidden size-10 rounded-full lg:inline-flex"
-                    >
-                      <Link
-                        href={`/pt/projects/${project.id}`}
-                        target="_blank"
-                        aria-label={`Abrir ${project.title} no site`}
-                        title="Abrir no site"
+                    {!project.archived && (
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        asChild
+                        className="hidden size-10 rounded-full lg:inline-flex"
                       >
-                        <ArrowUpRight />
-                      </Link>
-                    </Button>
+                        <Link
+                          href={`/pt/projects/${project.id}`}
+                          target="_blank"
+                          aria-label={`Abrir ${project.title} no site`}
+                          title="Abrir no site"
+                        >
+                          <ArrowUpRight />
+                        </Link>
+                      </Button>
+                    )}
                     <Button
                       variant="outline"
                       size="icon"
@@ -202,6 +259,29 @@ export function AdminProjectList({
                     >
                       <Pencil />
                     </Button>
+                    {project.archived ? (
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => onRestore(project)}
+                        aria-label={`Voltar ${project.title} ao site`}
+                        title="Voltar ao site"
+                        className="size-10 rounded-full hover:border-primary hover:bg-primary hover:text-primary-foreground"
+                      >
+                        <ArchiveRestore />
+                      </Button>
+                    ) : (
+                      <Button
+                        variant="outline"
+                        size="icon"
+                        onClick={() => onArchive(project)}
+                        aria-label={`Arquivar ${project.title}`}
+                        title="Arquivar (tira do site)"
+                        className="size-10 rounded-full hover:border-foreground hover:bg-foreground hover:text-background"
+                      >
+                        <Archive />
+                      </Button>
+                    )}
                     <Button
                       variant="outline"
                       size="icon"

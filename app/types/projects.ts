@@ -12,4 +12,6 @@ export type Project = {
     createdAt?: string; // data de criação
     category?: 'web' | 'mobile' | 'design' | 'fullstack'; // categoria do projeto
     discipline?: 'design' | 'development' | 'both'; // área de atuação
+    archived?: boolean; // arquivado = some do site, continua no admin
+    archivedAt?: string; // quando foi arquivado
   };

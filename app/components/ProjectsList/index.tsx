@@ -21,6 +21,7 @@ export function ProjectsList() {
       const snap = await getDocs(collection(db, "projects"));
       const data = snap.docs
         .map((doc) => ({ id: doc.id, ...(doc.data() as Omit<Project, "id">) }) as Project)
+        .filter((project) => !project.archived)
         .sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime());
       setProjects(data);
     }

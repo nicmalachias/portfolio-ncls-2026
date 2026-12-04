@@ -26,6 +26,12 @@ O formulário inclui os seguintes campos:
 - **URL da Demo**: Link para o projeto/demo online
 - **URL do Repositório**: Link para o código no GitHub
 
+### 🗃️ Arquivar Projetos
+
+- O botão de caixa (Arquivar) na lista tira o projeto do site sem apagar nada.
+- A aba **Arquivados** mostra o que foi guardado; o botão de restaurar devolve o projeto ao site.
+- Fica salvo como `archived: true` no Firestore. O site atualiza em até 1 minuto.
+
 ### 🖼️ Upload de Imagens
 
 - **Formatos suportados**: JPEG, PNG, WebP

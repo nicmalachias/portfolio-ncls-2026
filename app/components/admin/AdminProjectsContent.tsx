@@ -115,6 +115,35 @@ export function AdminProjectsContent() {
     }
   };
 
+  const setArchived = async (project: Project, archived: boolean, { undoable = true } = {}) => {
+    try {
+      const token = sessionStorage.getItem("admin_token") ?? "";
+      const res = await fetch("/api/admin/projects", {
+        method: "PUT",
+        headers: { "Content-Type": "application/json", "x-admin-token": token },
+        body: JSON.stringify({
+          id: project.id,
+          archived,
+          archivedAt: archived ? new Date().toISOString() : null,
+        }),
+      });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        throw new Error(data.error || `Erro ${res.status}`);
+      }
+      toast.success(archived ? "Projeto arquivado" : "Projeto de volta ao site", {
+        description: archived ? "Não aparece mais no site." : undefined,
+        action: undoable
+          ? { label: "Desfazer", onClick: () => setArchived(project, !archived, { undoable: false }) }
+          : undefined,
+      });
+      loadProjects();
+    } catch (error) {
+      console.error("Erro ao arquivar projeto:", error);
+      toast.error(`Erro: ${error instanceof Error ? error.message : "tente de novo"}`);
+    }
+  };
+
   const handleCancel = () => {
     form.reset();
     setEditingProject(null);
@@ -153,6 +182,8 @@ export function AdminProjectsContent() {
           onNew={handleNew}
           onEdit={handleEdit}
           onDelete={handleDelete}
+          onArchive={(project) => setArchived(project, true)}
+          onRestore={(project) => setArchived(project, false)}
         />
       )}
 
