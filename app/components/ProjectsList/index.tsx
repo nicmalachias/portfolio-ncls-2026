@@ -37,7 +37,7 @@ export function ProjectsList() {
         transition={{ ...fadeInUp.transition, delay: 0.3 }}
         className="text-center space-y-4"
       >
-        <h2 className="font-Wulkan text-3xl md:text-5xl uppercase tracking-wide">
+        <h2 className="font-display text-3xl md:text-5xl uppercase tracking-wide">
           {t("heading")}
         </h2>
         <div className="w-24 md:w-32 h-1 bg-primary mx-auto rounded-full" />

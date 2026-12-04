@@ -66,7 +66,7 @@ export function AdminLoginForm() {
 
         <div className="mt-10 border-b border-border pb-8">
           <p className="text-sm font-medium text-primary md:text-base">Painel</p>
-          <h1 className="mt-3 font-Wulkan text-[clamp(2.75rem,8vw,4rem)] leading-none tracking-[-0.02em]">
+          <h1 className="mt-3 font-display text-[clamp(2.75rem,8vw,4rem)] leading-none tracking-[-0.02em]">
             Entrar
           </h1>
         </div>

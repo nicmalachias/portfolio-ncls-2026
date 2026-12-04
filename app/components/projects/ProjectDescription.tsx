@@ -32,7 +32,7 @@ export function ProjectDescription({ project }: { project: Project }) {
       >
         {/* Side column: stays in view while the text scrolls */}
         <div className="lg:sticky lg:top-28 lg:self-start">
-          <h2 className="font-Wulkan text-[clamp(2rem,3.6vw,3rem)] leading-[1.05]">
+          <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.05]">
             {t("about")}
           </h2>
           {year && (

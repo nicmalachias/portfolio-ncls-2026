@@ -25,7 +25,7 @@ export function ProjectGallery({
   return (
     <section className="container mx-auto px-6 pb-20 md:pb-28 lg:px-8">
       <div className="flex items-baseline justify-between border-t border-border pt-8">
-        <h2 className="font-Wulkan text-[clamp(2rem,3.6vw,3rem)] leading-[1.05]">
+        <h2 className="font-display text-[clamp(2rem,3.6vw,3rem)] leading-[1.05]">
           {t("gallery")}
         </h2>
         <span className="text-sm tabular-nums text-muted-foreground">

@@ -72,14 +72,14 @@ export default async function LocaleLayout({
     <NextIntlClientProvider messages={messages}>
       <HtmlLang locale={locale} />
       <SmoothScrollProvider>
-        {/* Content sits above the footer via z-index + background */}
+        {/* Page layer; the pinned footer rises over it at the end of the scroll */}
         <div className="relative z-10 bg-background flex flex-col min-h-screen">
           <Header />
           <main className="flex-1 pt-20">
             <PageTransition>{children}</PageTransition>
           </main>
         </div>
-        {/* Footer pinned at bottom, revealed as content scrolls away */}
+        {/* Footer pinned to the screen, fading in over the page as it ends */}
         <FooterReveal>
           <Footer />
         </FooterReveal>

@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@headlessui/react": "^2.2.10",
+    "@phosphor-icons/react": "^2.1.10",
     "@supabase/supabase-js": "^2.112.3",
     "@tailwindcss/line-clamp": "^0.4.4",
     "@tiptap/extension-image": "^3.30.0",

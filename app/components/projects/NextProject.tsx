@@ -26,10 +26,10 @@ export function NextProject({ project }: { project: Project }) {
             <span className="block text-sm font-medium text-primary">
               {t("nextProject")}
             </span>
-            <span className="mt-3 block font-Wulkan text-2xl leading-tight text-balance lg:hidden">
+            <span className="mt-3 block font-display text-2xl leading-tight text-balance lg:hidden">
               {project.title}
             </span>
-            <TextRoll className="mt-3 hidden font-Wulkan text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.15] lg:block">
+            <TextRoll className="mt-3 hidden font-display text-[clamp(2rem,3.6vw,3.5rem)] leading-[1.15] lg:block">
               {project.title}
             </TextRoll>
           </span>

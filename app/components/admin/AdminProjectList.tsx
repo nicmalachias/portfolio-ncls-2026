@@ -61,7 +61,7 @@ export function AdminProjectList({
           Painel
         </motion.p>
         <div className="mt-4 flex flex-wrap items-end justify-between gap-6 md:mt-6">
-          <h1 className="flex items-start font-Wulkan text-[clamp(3rem,7vw,6rem)] leading-none tracking-[-0.02em]">
+          <h1 className="flex items-start font-display text-[clamp(3rem,7vw,6rem)] leading-none tracking-[-0.02em]">
             <motion.span
               initial={{ opacity: 0, y: "40%" }}
               animate={{ opacity: 1, y: "0%" }}
@@ -75,7 +75,7 @@ export function AdminProjectList({
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ duration: 0.8, delay: 0.3 }}
-                className="ml-2 mt-[0.3em] font-Poppins text-base font-medium tracking-normal text-primary md:text-xl"
+                className="ml-2 mt-[0.3em] font-sans text-base font-medium tracking-normal text-primary md:text-xl"
               >
                 {String(visible.length).padStart(2, "0")}
               </motion.sup>
@@ -135,7 +135,7 @@ export function AdminProjectList({
 
         {status === "error" && (
           <div className="border-t border-border py-24 text-center">
-            <p className="font-Wulkan text-3xl">Não deu para carregar os projetos</p>
+            <p className="font-display text-3xl">Não deu para carregar os projetos</p>
             {errorMessage && (
               <p className="mx-auto mt-3 max-w-[48ch] text-sm text-muted-foreground">{errorMessage}</p>
             )}
@@ -148,7 +148,7 @@ export function AdminProjectList({
 
         {status === "ready" && projects.length === 0 && (
           <div className="border-t border-border py-24 text-center">
-            <p className="font-Wulkan text-3xl text-muted-foreground">Nenhum projeto ainda</p>
+            <p className="font-display text-3xl text-muted-foreground">Nenhum projeto ainda</p>
             <Button variant="outline" onClick={onNew} className="mt-8 h-10 rounded-full px-5">
               <Plus />
               Criar o primeiro
@@ -158,7 +158,7 @@ export function AdminProjectList({
 
         {status === "ready" && projects.length > 0 && visible.length === 0 && (
           <div className="border-t border-border py-24 text-center">
-            <p className="font-Wulkan text-3xl text-muted-foreground">
+            <p className="font-display text-3xl text-muted-foreground">
               {tab === "archived" ? "Nada arquivado" : "Nenhum projeto no site"}
             </p>
             {tab === "archived" && (
@@ -209,7 +209,7 @@ export function AdminProjectList({
                     <button
                       type="button"
                       onClick={() => onEdit(project)}
-                      className="block text-left font-Wulkan text-xl leading-tight text-balance transition-colors duration-300 hover:text-primary lg:text-[clamp(1.5rem,2.2vw,2.25rem)]"
+                      className="block text-left font-display text-xl leading-tight text-balance transition-colors duration-300 hover:text-primary lg:text-[clamp(1.5rem,2.2vw,2.25rem)]"
                     >
                       {project.title || "Sem título"}
                     </button>

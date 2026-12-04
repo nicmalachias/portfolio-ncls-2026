@@ -12,10 +12,19 @@
     "cta": "Want to chat?",
     "button": "Send me an email",
     "text": "Send me an email and we can talk it over. If you'd like to know me better first, my resume is here too.",
-    "rights": "All rights reserved."
+    "rights": "All rights reserved.",
+    "backToTop": "Back to top",
+    "copied": "Email copied",
+    "copyEmail": "Copy email"
   },
   "home": {
     "role": "UI/UX designer and front-end developer",
+    "headlineLead": "I'm",
+    "headlineName": "Nicolas,",
+    "headlineRest": "a designer who",
+    "headlineAccent": "builds.",
+    "subhead": "I help startups and small businesses launch websites and SaaS products, from first sketch to final code.",
+    "contact": "Get in touch",
     "resume": "Resume",
     "trusted": "I've worked with",
     "photoAlt": "Portrait of Nícolas Malachias",
@@ -36,6 +45,22 @@
     "seeProjects": "See my work",
     "introTitle": "Design and code, start to finish.",
     "introText": "I work with small and medium businesses that need a website built with care, and with agencies that need a designer who can also write the code.",
+    "statsTitle": "In practice",
+    "processTitle": "How I work",
+    "process": {
+      "sketch": {
+        "title": "Sketch",
+        "text": "We talk, I get what you need and sketch the first ideas."
+      },
+      "design": {
+        "title": "Design",
+        "text": "I design the screens in Figma and we tweak them together until it feels right."
+      },
+      "code": {
+        "title": "Code",
+        "text": "I build it myself in Next.js and put it live."
+      }
+    },
     "introCta": "More about me"
   },
   "projectsList": {

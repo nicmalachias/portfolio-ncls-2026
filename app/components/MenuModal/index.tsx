@@ -48,7 +48,7 @@ export const MenuModal = ({ isOpen, setIsOpen }: MenuModalProps) => {
           >
             {/* Header */}
             <div className="flex items-center justify-between px-6 h-20 border-b border-beige/20">
-              <span className="font-Wulkan text-2xl uppercase text-primary tracking-wide">
+              <span className="font-display text-2xl uppercase text-primary tracking-wide">
                 NCLS
               </span>
               <button
@@ -79,7 +79,7 @@ export const MenuModal = ({ isOpen, setIsOpen }: MenuModalProps) => {
                           : "text-foreground/70 hover:bg-beige/20 hover:text-foreground"
                       }`}
                     >
-                      <span className="font-Wulkan text-3xl uppercase tracking-wide leading-none">
+                      <span className="font-display text-3xl uppercase tracking-wide leading-none">
                         {link.label}
                       </span>
                       {isActive && (
@@ -104,7 +104,7 @@ export const MenuModal = ({ isOpen, setIsOpen }: MenuModalProps) => {
                   onClick={() => setIsOpen(false)}
                   className="flex items-center justify-between px-4 py-4 rounded-xl border border-beige/30 text-foreground/60 hover:border-primary/40 hover:text-primary transition-all duration-300"
                 >
-                  <span className="font-Wulkan text-3xl uppercase tracking-wide leading-none">
+                  <span className="font-display text-3xl uppercase tracking-wide leading-none">
                     {t("resume")}
                   </span>
                   <ArrowUpRight aria-hidden="true" className="h-5 w-5 shrink-0" />

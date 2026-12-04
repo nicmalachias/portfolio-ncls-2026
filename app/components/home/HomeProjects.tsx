@@ -24,7 +24,7 @@ export function HomeProjects({ projects }: { projects: Project[] }) {
             <p className="text-sm font-medium text-primary md:text-base">
               {t("projectsLabel")}
             </p>
-            <h2 className="mt-4 font-Wulkan text-[clamp(2.75rem,7vw,6rem)] leading-none tracking-[-0.02em] md:mt-5">
+            <h2 className="mt-4 font-display text-[clamp(2.75rem,7vw,6rem)] leading-none tracking-[-0.02em] md:mt-5">
               {t("projectsTitle")}
             </h2>
           </div>

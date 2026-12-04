@@ -64,7 +64,7 @@ function Select({
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="rounded-2xl border border-border p-5">
-      <h2 className="mb-4 font-Wulkan text-2xl leading-none">{title}</h2>
+      <h2 className="mb-4 font-display text-2xl leading-none">{title}</h2>
       <div className="space-y-4">{children}</div>
     </section>
   );
@@ -118,7 +118,7 @@ export function ProjectFormFields({
           {editingProject ? "Editando" : "Novo projeto"}
           {isCaseStudy && <span className="text-muted-foreground"> · Estudo de caso</span>}
         </p>
-        <h1 className="mt-3 font-Wulkan text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.02em] text-balance md:mt-4">
+        <h1 className="mt-3 font-display text-[clamp(2.5rem,6vw,4.5rem)] leading-none tracking-[-0.02em] text-balance md:mt-4">
           {formData.title.trim() || "Sem título ainda"}
         </h1>
       </motion.div>
@@ -137,7 +137,7 @@ export function ProjectFormFields({
                 type="text"
                 value={formData.title}
                 onChange={(e) => set("title", e.target.value)}
-                className={cn(inputClass, "h-14 font-Wulkan text-2xl")}
+                className={cn(inputClass, "h-14 font-display text-2xl")}
                 placeholder="Nome do projeto"
                 required
               />

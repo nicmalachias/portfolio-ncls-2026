@@ -1,4 +1,4 @@
-import { Poppins } from "next/font/google";
+import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import localFont from "next/font/local";
 import { Toaster } from "sonner";
 import "./globals.css";
@@ -8,18 +8,17 @@ const odasans = localFont({
   variable: "--font-Odasans",
 });
 
-const wulkan = localFont({
-  src: [
-    { path: "./fonts/Wulkan/WulkanDisplayRegular.ttf", weight: "400", style: "normal" },
-    { path: "./fonts/Wulkan/WulkanDisplayItalic.ttf", weight: "400", style: "italic" },
-  ],
-  variable: "--font-Wulkan",
+// títulos de destaque
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
+  axes: ["opsz"],
+  variable: "--font-bricolage",
 });
 
-const poppins = Poppins({
-  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
+// todo o restante do texto
+const instrument = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-Poppins",
+  variable: "--font-instrument",
 });
 
 export default function RootLayout({
@@ -30,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="pt-BR" suppressHydrationWarning>
       <body
-        className={`${odasans.variable} ${wulkan.variable} ${poppins.variable} antialiased`}
+        className={`${odasans.variable} ${bricolage.variable} ${instrument.variable} antialiased`}
       >
         {children}
         <Toaster position="top-right" expand={true} closeButton />
