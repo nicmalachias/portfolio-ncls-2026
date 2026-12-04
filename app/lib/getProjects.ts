@@ -5,14 +5,16 @@ const SITE_URL = "https://nicolasmalachias.com/";
 
 type FirestoreValue = {
   stringValue?: string;
+  booleanValue?: boolean;
   arrayValue?: { values?: FirestoreValue[] };
 };
 
 type FirestoreDoc = { name: string; fields?: Record<string, FirestoreValue> };
 
-function read(value: FirestoreValue | undefined): string | string[] | undefined {
+function read(value: FirestoreValue | undefined): string | string[] | boolean | undefined {
   if (!value) return undefined;
   if (typeof value.stringValue === "string") return value.stringValue;
+  if (typeof value.booleanValue === "boolean") return value.booleanValue;
   if (value.arrayValue) {
     return (value.arrayValue.values ?? [])
       .map((item) => item.stringValue)
@@ -61,7 +63,8 @@ async function fetchProjectsFromAdmin(): Promise<Project[]> {
 }
 
 /**
- * Reads every project on the server so pages ship with their content.
+ * Reads every published project on the server so pages ship with their content.
+ * Archived projects are left out; the admin reads them through its own API.
  * Uses the service account when it is configured (same path the admin uses),
  * and falls back to Firestore's public REST API. Failures are logged, not hidden.
  */
@@ -86,7 +89,7 @@ export async function getProjects(): Promise<Project[]> {
   }
 
   return projects
-    .filter((project) => project.title && project.coverUrl)
+    .filter((project) => project.title && project.coverUrl && !project.archived)
     .sort(
       (a, b) =>
         new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime()
