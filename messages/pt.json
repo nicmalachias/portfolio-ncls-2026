@@ -23,7 +23,7 @@
     "headlineName": "Nícolas,",
     "headlineRest": "um designer que",
     "headlineAccent": "constrói.",
-    "subhead": "Ajudo startups e pequenos negócios a lançar sites e produtos SaaS, do primeiro rascunho ao código final.",
+    "subhead": "Ajudo startups e pequenos negócios a lançar sites e produtos SaaS, da primeira ideia ao código final.",
     "contact": "Entrar em contato",
     "resume": "Currículo",
     "trusted": "Já trabalhei com",
@@ -61,7 +61,28 @@
         "text": "Eu mesmo desenvolvo em Next.js e coloco no ar."
       }
     },
-    "introCta": "Mais sobre mim"
+    "introCta": "Mais sobre mim",
+    "testimonials": {
+      "label": "Depoimentos",
+      "title": "O que dizem sobre meu trabalho",
+      "items": [
+        {
+          "quote": "Trabalhar com o Nícolas é um prazer: ele é criativo, acessível e fácil de conversar. Ele pensa sobre as tarefas que recebe para entender qual é a real necessidade do cliente e como pode ir além do pedido para entregar um trabalho de verdade.",
+          "source": "Avaliação de colega de trabalho",
+          "detail": "CI&T, 2026"
+        },
+        {
+          "quote": "Um destaque claro é a capacidade dele de levar conhecimento de programação para o design. Isso torna o handoff mais fluido e dá mais confiança ao time.",
+          "source": "Avaliação de liderança",
+          "detail": "CI&T, 2025"
+        },
+        {
+          "quote": "A ética de trabalho do Nícolas é impressionante. Ele cria layouts interessantes nos redesigns de página e resolve problemas rápido quando precisamos mudar o rumo de um projeto.",
+          "source": "Avaliação de colega de trabalho",
+          "detail": "CI&T, 2025"
+        }
+      ]
+    }
   },
   "projectsList": {
     "heading": "Projetos Recentes",
