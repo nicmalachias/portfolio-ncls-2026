@@ -20,10 +20,10 @@
   "home": {
     "role": "UI/UX designer and front-end developer",
     "headlineLead": "I'm",
-    "headlineName": "Nicolas,",
+    "headlineName": "Nícolas,",
     "headlineRest": "a designer who",
     "headlineAccent": "builds.",
-    "subhead": "I help startups and small businesses launch websites and SaaS products, from first sketch to final code.",
+    "subhead": "I help startups and small businesses launch websites and SaaS products, from the first idea to the final code.",
     "contact": "Get in touch",
     "resume": "Resume",
     "trusted": "I've worked with",
@@ -61,7 +61,28 @@
         "text": "I build it myself in Next.js and put it live."
       }
     },
-    "introCta": "More about me"
+    "introCta": "More about me",
+    "testimonials": {
+      "label": "Testimonials",
+      "title": "What they say about my work",
+      "items": [
+        {
+          "quote": "Nícolas is a joy to work with, he's creative, friendly, and easy to talk to. He thinks about the tasks he's given to see what the client's real need is and how he can go above and beyond the request to truly deliver great work.",
+          "source": "Peer review",
+          "detail": "CI&T, 2026"
+        },
+        {
+          "quote": "A clear highlight is how he brings programming knowledge into design. It makes handoff smoother and gives the team more confidence.",
+          "source": "Leadership review",
+          "detail": "CI&T, 2025"
+        },
+        {
+          "quote": "Nícolas' work ethic is impressive. He creates interesting layouts for page redesigns and solves problems fast when we have to pivot a project.",
+          "source": "Peer review",
+          "detail": "CI&T, 2025"
+        }
+      ]
+    }
   },
   "projectsList": {
     "heading": "Recent Projects",
