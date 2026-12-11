@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/app/i18n/navigation";
 import { TextRoll } from "@/app/components/ui/skiper-ui/text-roll";
 import type { Project } from "@/app/types/projects";
+import { projectSlug } from "@/app/lib/slug";
 
 export function NextProject({ project }: { project: Project }) {
   const t = useTranslations("projectDetail");
@@ -19,7 +20,7 @@ export function NextProject({ project }: { project: Project }) {
         className="border-y border-border"
       >
         <Link
-          href={`/projects/${project.id}` as `/projects/${string}`}
+          href={`/projects/${projectSlug(project)}` as `/projects/${string}`}
           className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-6 py-8 outline-none focus-visible:bg-secondary md:grid-cols-[minmax(0,1fr)_14rem_auto] md:gap-10 md:py-10"
         >
           <span className="min-w-0">

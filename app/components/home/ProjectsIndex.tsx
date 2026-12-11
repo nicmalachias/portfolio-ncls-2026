@@ -13,6 +13,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/app/i18n/navigation";
 import { Badge } from "@/app/components/ui/badge";
 import type { Project } from "@/app/types/projects";
+import { projectSlug } from "@/app/lib/slug";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -64,7 +65,7 @@ export function ProjectsIndex({
               className="border-t border-border last:border-b"
             >
               <Link
-                href={`/projects/${project.id}` as `/projects/${string}`}
+                href={`/projects/${projectSlug(project)}` as `/projects/${string}`}
                 onPointerEnter={(event) => {
                   if (event.pointerType === "mouse") setActive(index);
                 }}

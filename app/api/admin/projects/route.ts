@@ -5,6 +5,8 @@ import {
   isAdminConfigured,
 } from "@/app/lib/firebaseAdmin";
 import { fetchProjectsFromRest } from "@/app/lib/getProjects";
+import { projectSlug, slugify, uniqueSlug } from "@/app/lib/slug";
+import type { Project } from "@/app/types/projects";
 
 function isAuthorized(req: NextRequest): boolean {
   const token = req.headers.get("x-admin-token");
@@ -28,6 +30,34 @@ function failure(error: unknown) {
   return NextResponse.json({ error: "Erro no servidor." }, { status: 500 });
 }
 
+/**
+ * Settles the slug a project is saved with.
+ *
+ * The admin may leave it blank, in which case the title stands in, and it may
+ * repeat a slug another project already answers to, in which case a counter is
+ * appended. Clashes are compared against what every other project is *served*
+ * at, not just its stored field: a project saved before this field existed has
+ * none and is reached through its title, and taking that address would make it
+ * unreachable.
+ */
+async function settleSlug(
+  desired: unknown,
+  title: unknown,
+  selfId?: string
+): Promise<string> {
+  const base =
+    slugify(typeof desired === "string" ? desired : "") ||
+    slugify(typeof title === "string" ? title : "");
+  if (!base) return "";
+
+  const snap = await getAdminDb().collection("projects").get();
+  const taken = snap.docs
+    .filter((doc) => doc.id !== selfId)
+    .map((doc) => projectSlug({ id: doc.id, ...doc.data() } as Project));
+
+  return uniqueSlug(base, taken);
+}
+
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) return unauthorized();
 
@@ -48,7 +78,8 @@ export async function POST(req: NextRequest) {
 
   try {
     const data = await req.json();
-    const ref = await getAdminDb().collection("projects").add(data);
+    const slug = await settleSlug(data.slug, data.title);
+    const ref = await getAdminDb().collection("projects").add({ ...data, slug });
     return NextResponse.json({ id: ref.id });
   } catch (error) {
     return failure(error);
@@ -63,7 +94,8 @@ export async function PUT(req: NextRequest) {
     if (!id) {
       return NextResponse.json({ error: "ID do projeto é obrigatório." }, { status: 400 });
     }
-    await getAdminDb().collection("projects").doc(id).update(data);
+    const slug = await settleSlug(data.slug, data.title, id);
+    await getAdminDb().collection("projects").doc(id).update({ ...data, slug });
     return NextResponse.json({ ok: true });
   } catch (error) {
     return failure(error);

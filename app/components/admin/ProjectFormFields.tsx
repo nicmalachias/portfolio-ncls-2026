@@ -8,6 +8,7 @@ import { RichTextEditor } from "@/app/components/RichTextEditor";
 import { ImageUpload } from "@/app/components/ImageUpload";
 import { Button } from "@/app/components/ui/button";
 import { cn } from "@/app/lib/utils";
+import { slugify } from "@/app/lib/slug";
 import type { ProjectFormData } from "@/app/hooks/useProjectForm";
 import type { Project } from "@/app/types/projects";
 
@@ -104,6 +105,10 @@ export function ProjectFormFields({
   const [dragOver, setDragOver] = useState<number | null>(null);
   const set = <K extends keyof ProjectFormData>(key: K, value: ProjectFormData[K]) =>
     setFormData((prev) => ({ ...prev, [key]: value }));
+  // What the project will actually be served at, so the URL is visible
+  // while it is still being typed rather than only after saving.
+  const derivedSlug = slugify(formData.title);
+  const previewSlug = slugify(formData.slug) || derivedSlug;
 
   return (
     <section className="container mx-auto px-6 pt-12 md:pt-16 lg:px-8">
@@ -141,6 +146,28 @@ export function ProjectFormFields({
                 placeholder="Nome do projeto"
                 required
               />
+            </Field>
+
+            <Field
+              label="Endereço"
+              hint={
+                <>
+                  /projects/<span className="text-foreground">{previewSlug || "…"}</span>
+                </>
+              }
+            >
+              <input
+                type="text"
+                value={formData.slug}
+                onChange={(e) => set("slug", e.target.value)}
+                onBlur={(e) => set("slug", slugify(e.target.value))}
+                className={inputClass}
+                placeholder={derivedSlug || "derivado do título"}
+              />
+              <span className="block text-xs text-muted-foreground">
+                Deixe em branco para seguir o título. Depois de publicado, mudar
+                este campo muda a URL — o endereço antigo deixa de existir.
+              </span>
             </Field>
 
             <div className="space-y-3">

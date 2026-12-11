@@ -14,6 +14,7 @@ import { Link } from "@/app/i18n/navigation";
 import { Badge } from "@/app/components/ui/badge";
 import { TextRoll } from "@/app/components/ui/skiper-ui/text-roll";
 import type { Project } from "@/app/types/projects";
+import { projectSlug } from "@/app/lib/slug";
 
 const SPRING = { mass: 0.1, damping: 14, stiffness: 131 };
 
@@ -61,7 +62,7 @@ export function ProjectsList({ projects }: { projects: Project[] }) {
               }`}
             >
               <Link
-                href={`/projects/${project.id}` as `/projects/${string}`}
+                href={`/projects/${projectSlug(project)}` as `/projects/${string}`}
                 className="group grid grid-cols-[4.5rem_minmax(0,1fr)_auto] items-center gap-4 py-4 outline-none focus-visible:bg-secondary lg:grid-cols-[3.5rem_minmax(0,1fr)_auto_4rem_2.5rem] lg:gap-8 lg:py-7"
               >
                 {/* Small cover: only where there is no cursor to follow */}
