@@ -1,7 +1,13 @@
 {
   "metadata": {
     "title": "Desenvolvedor de Sites Freelancer | Nícolas Malachias",
-    "description": "Designer UI/UX e desenvolvedor front-end freelancer. Criação de sites profissionais para empresas e agências de design e desenvolvimento. Entre em contato."
+    "description": "Designer UI/UX e desenvolvedor front-end freelancer. Criação de sites profissionais para empresas e agências de design e desenvolvimento. Entre em contato.",
+    "projectsTitle": "Projetos de UI/UX e Front-end | Nícolas Malachias",
+    "projectsDescription": "Uma seleção de projetos de UX/UI design e desenvolvimento front-end: sites, landing pages e produtos digitais para empresas e agências.",
+    "aboutTitle": "Sobre mim | Nícolas Malachias",
+    "aboutDescription": "UI/UX designer e desenvolvedor front-end freelancer. Minha trajetória, como trabalho e as ferramentas que uso em projetos de web design e desenvolvimento.",
+    "projectTitle": "{title} | Nícolas Malachias",
+    "projectDescriptionFallback": "Projeto de UX/UI design e desenvolvimento front-end por Nícolas Malachias."
   },
   "header": {
     "about": "Sobre mim",

@@ -1,7 +1,13 @@
 {
   "metadata": {
     "title": "Freelance Web Developer | Nícolas Malachias",
-    "description": "UI/UX designer and freelance front-end developer. Professional web design and development for businesses and agencies. Let's build something together."
+    "description": "UI/UX designer and freelance front-end developer. Professional web design and development for businesses and agencies. Let's build something together.",
+    "projectsTitle": "UI/UX and Front-end Projects | Nícolas Malachias",
+    "projectsDescription": "A selection of UX/UI design and front-end development work: websites, landing pages and digital products for businesses and agencies.",
+    "aboutTitle": "About me | Nícolas Malachias",
+    "aboutDescription": "Freelance UI/UX designer and front-end developer. My background, how I work and the tools I use on web design and development projects.",
+    "projectTitle": "{title} | Nícolas Malachias",
+    "projectDescriptionFallback": "A UX/UI design and front-end development project by Nícolas Malachias."
   },
   "header": {
     "about": "About me",

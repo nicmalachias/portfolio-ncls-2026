@@ -1,6 +1,8 @@
 import { Bricolage_Grotesque, Instrument_Sans } from "next/font/google";
 import localFont from "next/font/local";
+import { getLocale } from "next-intl/server";
 import { Toaster } from "sonner";
+import { htmlLang } from "./lib/seo";
 import "./globals.css";
 
 const odasans = localFont({
@@ -21,13 +23,17 @@ const instrument = Instrument_Sans({
   variable: "--font-instrument",
 });
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  // Resolved on the server so the HTML Google receives already carries the
+  // right language; a client-side fix would come too late for a crawler.
+  const locale = await getLocale();
+
   return (
-    <html lang="pt-BR" suppressHydrationWarning>
+    <html lang={htmlLang(locale)} suppressHydrationWarning>
       <body
         className={`${odasans.variable} ${bricolage.variable} ${instrument.variable} antialiased`}
       >
