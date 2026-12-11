@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getProjects } from "@/app/lib/getProjects";
 import { LOCALES, absoluteUrl, alternatesFor } from "@/app/lib/seo";
+import { projectSlug } from "@/app/lib/slug";
 
 // Projects come from Firestore, so the sitemap is rebuilt hourly.
 export const revalidate = 3600;
@@ -26,7 +27,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   const projectPages = projects.flatMap((project) =>
     entriesForPath(
-      `projects/${project.id}`,
+      `projects/${projectSlug(project)}`,
       project.createdAt ? new Date(project.createdAt) : undefined
     )
   );

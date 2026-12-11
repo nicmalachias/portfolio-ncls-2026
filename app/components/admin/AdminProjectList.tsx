@@ -9,6 +9,7 @@ import { Badge } from "@/app/components/ui/badge";
 import { Button } from "@/app/components/ui/button";
 import { cn } from "@/app/utils/cn";
 import type { Project } from "@/app/types/projects";
+import { projectSlug } from "@/app/lib/slug";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -240,7 +241,7 @@ export function AdminProjectList({
                         className="hidden size-10 rounded-full lg:inline-flex"
                       >
                         <Link
-                          href={`/pt/projects/${project.id}`}
+                          href={`/projects/${projectSlug(project)}`}
                           target="_blank"
                           aria-label={`Abrir ${project.title} no site`}
                           title="Abrir no site"

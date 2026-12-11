@@ -28,6 +28,7 @@ async function apiProjects(method: string, body: object) {
 export interface ProjectFormData {
   type: "project" | "case_study";
   title: string;
+  slug: string;
   description: string;
   description_en: string;
   coverUrl: string;
@@ -42,6 +43,7 @@ export interface ProjectFormData {
 const emptyForm: ProjectFormData = {
   type: "project",
   title: "",
+  slug: "",
   description: "",
   description_en: "",
   coverUrl: "",
@@ -76,6 +78,7 @@ export function useProjectForm(onSuccess: () => void) {
     setFormData({
       type: project.type || "project",
       title: project.title,
+      slug: project.slug || "",
       description: project.description,
       description_en: project.description_en || "",
       coverUrl: project.coverUrl,
@@ -208,6 +211,8 @@ export function useProjectForm(onSuccess: () => void) {
       const projectData = {
         type: formData.type,
         title: formData.title.trim(),
+        // Blank means "derive it from the title"; the API settles the final value.
+        slug: formData.slug.trim(),
         description: formData.description,
         description_en: formData.description_en,
         coverUrl,

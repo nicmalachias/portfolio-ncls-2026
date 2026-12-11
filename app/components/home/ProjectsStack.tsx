@@ -15,6 +15,7 @@ import { Link } from "@/app/i18n/navigation";
 import { Badge } from "@/app/components/ui/badge";
 import { Button } from "@/app/components/ui/button";
 import type { Project } from "@/app/types/projects";
+import { projectSlug } from "@/app/lib/slug";
 
 /** First sentences of the project text, without the editor's HTML. */
 function summary(html: string | undefined, max = 140) {
@@ -50,7 +51,7 @@ function StackCard({
     [index / total, 1],
     [1, 1 - (total - 1 - index) * 0.04],
   );
-  const href = `/projects/${project.id}` as `/projects/${string}`;
+  const href = `/projects/${projectSlug(project)}` as `/projects/${string}`;
   const text = summary(
     locale === "en" && project.description_en
       ? project.description_en

@@ -9,6 +9,7 @@ import { RichTextRenderer } from "@/app/components/RichTextRenderer";
 import type { Project } from "@/app/types/projects";
 import { useLocale, useTranslations } from "next-intl";
 import { getDescription } from "@/app/utils/projectLocale";
+import { projectSlug } from "@/app/lib/slug";
 
 export type CardSize = "small" | "large" | "featured";
 
@@ -45,7 +46,7 @@ export function ProjectCard({
       onMouseEnter={onMouseEnter}
       onMouseLeave={onMouseLeave}
     >
-      <Link href={`/projects/${project.id}`} className="block h-full">
+      <Link href={`/projects/${projectSlug(project)}`} className="block h-full">
         <article className="relative h-full overflow-hidden rounded-3xl border border-beige/20 group-hover:border-primary/40 transition-all duration-700 group-hover:shadow-2xl group-hover:shadow-primary/20">
 
           <div className="absolute inset-0 overflow-hidden">

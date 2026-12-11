@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/app/i18n/navigation";
 import { Badge } from "@/app/components/ui/badge";
 import type { Project } from "@/app/types/projects";
+import { projectSlug } from "@/app/lib/slug";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
@@ -52,7 +53,7 @@ export function ProjectsShowcase({
               className={cell}
             >
               <Link
-                href={`/projects/${project.id}` as `/projects/${string}`}
+                href={`/projects/${projectSlug(project)}` as `/projects/${string}`}
                 className="group block rounded-[2rem] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
               >
                 <div className="relative aspect-[16/10] overflow-hidden rounded-[1.5rem] bg-primary/10 md:rounded-[2rem]">

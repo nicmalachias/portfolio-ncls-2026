@@ -2,6 +2,7 @@ export type Project = {
     id: string;
     type?: 'project' | 'case_study'; // tipo do projeto — ausente = 'project' (compatibilidade)
     title: string;
+    slug?: string; // segmento da URL — ausente = derivado do title
     description: string;
     description_en?: string;
     coverUrl: string;
