@@ -480,15 +480,15 @@
     "semantic_hash": ""
   },
   "messages/en.json": {
-    "mtime": 1796993800.337521,
-    "seen": 1796993957.289453,
-    "ast_hash": "15a6e4ba17f78b5c8ad58b506417a7cb",
+    "mtime": 1796995479.4072478,
+    "seen": 1796996278.8936908,
+    "ast_hash": "1386e805854f087226b39620cedf3241",
     "semantic_hash": ""
   },
   "messages/pt.json": {
-    "mtime": 1796993800.354981,
-    "seen": 1796993957.289453,
-    "ast_hash": "aae0b72d42d50bc2e4f24b690e9732eb",
+    "mtime": 1796995479.4065967,
+    "seen": 1796996278.893692,
+    "ast_hash": "d0139d767681c4521447ad3305b2ad25",
     "semantic_hash": ""
   },
   "next.config.ts": {
@@ -864,8 +864,8 @@
     "semantic_hash": ""
   },
   "app/[locale]/projects/[slug]/page.tsx": {
-    "mtime": 1796993653.1154394,
-    "seen": 1796993957.289407,
+    "mtime": 1796996207.6583915,
+    "seen": 1796996278.8936388,
     "ast_hash": "3b5d758001ec4e7aaa03b17277890ef3",
     "semantic_hash": ""
   },
@@ -894,9 +894,21 @@
     "semantic_hash": ""
   },
   "app/sitemap.ts": {
-    "mtime": 1796993684.302727,
-    "seen": 1796993957.289449,
+    "mtime": 1796993991.6225393,
+    "seen": 1796996278.893687,
     "ast_hash": "2d74b88608e46348a04025c7fed7b908",
+    "semantic_hash": ""
+  },
+  "app/[locale]/not-found.tsx": {
+    "mtime": 1796996154.727881,
+    "seen": 1796996278.8936372,
+    "ast_hash": "1ea081ad1f48c9a11e91ec870dfa7f6b",
+    "semantic_hash": ""
+  },
+  "app/not-found.tsx": {
+    "mtime": 1796995532.1903522,
+    "seen": 1796996278.893686,
+    "ast_hash": "dd2b7a94571039483d948ad15ffe577c",
     "semantic_hash": ""
   },
   "package-lock.json": {

@@ -106,6 +106,13 @@
     "notFound": "Project not found",
     "backToProjects": "View all projects"
   },
+  "notFound": {
+    "label": "Error 404",
+    "title": "Page not found",
+    "description": "The address you opened doesn't exist, or what used to be here is gone.",
+    "backHome": "Back to home",
+    "seeProjects": "See the projects"
+  },
   "companiesCarousel": {
     "label": "Companies I've worked at"
   },
