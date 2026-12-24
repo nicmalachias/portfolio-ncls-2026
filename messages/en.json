@@ -71,6 +71,8 @@
     "testimonials": {
       "label": "Testimonials",
       "title": "What they say about my work",
+      "prev": "Previous testimonial",
+      "next": "Next testimonial",
       "items": [
         {
           "quote": "Nícolas is a joy to work with, he's creative, friendly, and easy to talk to. He thinks about the tasks he's given to see what the client's real need is and how he can go above and beyond the request to truly deliver great work.",

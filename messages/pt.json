@@ -71,6 +71,8 @@
     "testimonials": {
       "label": "Depoimentos",
       "title": "O que dizem sobre meu trabalho",
+      "prev": "Depoimento anterior",
+      "next": "Próximo depoimento",
       "items": [
         {
           "quote": "Trabalhar com o Nícolas é um prazer: ele é criativo, acessível e fácil de conversar. Ele pensa sobre as tarefas que recebe para entender qual é a real necessidade do cliente e como pode ir além do pedido para entregar um trabalho de verdade.",
