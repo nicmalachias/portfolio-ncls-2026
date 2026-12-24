@@ -71,6 +71,8 @@
     "testimonials": {
       "label": "Testimonials",
       "title": "What they say about my work",
+      "prev": "Previous testimonial",
+      "next": "Next testimonial",
       "items": [
         {
           "quote": "Nícolas is a joy to work with, he's creative, friendly, and easy to talk to. He thinks about the tasks he's given to see what the client's real need is and how he can go above and beyond the request to truly deliver great work.",
@@ -86,6 +88,11 @@
           "quote": "Nícolas' work ethic is impressive. He creates interesting layouts for page redesigns and solves problems fast when we have to pivot a project.",
           "source": "Peer review",
           "detail": "CI&T, 2025"
+        },
+        {
+          "quote": "Nícolas' work delivers responsive service, great attention to detail, and total commitment. He delivered exactly what I asked for and did everything in his power to get my request sorted quickly. Highly recommended!",
+          "source": "Marcos Costa",
+          "detail": "Owner, Terza"
         }
       ]
     }

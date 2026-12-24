@@ -71,6 +71,8 @@
     "testimonials": {
       "label": "Depoimentos",
       "title": "O que dizem sobre meu trabalho",
+      "prev": "Depoimento anterior",
+      "next": "Próximo depoimento",
       "items": [
         {
           "quote": "Trabalhar com o Nícolas é um prazer: ele é criativo, acessível e fácil de conversar. Ele pensa sobre as tarefas que recebe para entender qual é a real necessidade do cliente e como pode ir além do pedido para entregar um trabalho de verdade.",
@@ -86,6 +88,11 @@
           "quote": "A ética de trabalho do Nícolas é impressionante. Ele cria layouts interessantes nos redesigns de página e resolve problemas rápido quando precisamos mudar o rumo de um projeto.",
           "source": "Avaliação de colega de trabalho",
           "detail": "CI&T, 2025"
+        },
+        {
+          "quote": "O trabalho do Nícolas entrega atendimento ágil, muita atenção aos detalhes e total comprometimento. Ele entregou exatamente o que eu pedi e fez tudo o que dependia dele para resolver a minha demanda com rapidez. Recomendo muito!",
+          "source": "Marcos Costa",
+          "detail": "Dono da Terza"
         }
       ]
     }
