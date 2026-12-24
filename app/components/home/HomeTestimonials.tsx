@@ -1,14 +1,14 @@
 "use client";
 
 import { motion, MotionConfig } from "framer-motion";
-import { Code, Sparkles, Zap } from "lucide-react";
+import { Code, Handshake, Sparkles, Zap } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { WordsStagger } from "@/app/components/ui/words-stagger";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /** One icon per testimonial, in the same order as the messages file. */
-const icons = [Sparkles, Code, Zap] as const;
+const icons = [Sparkles, Code, Zap, Handshake] as const;
 
 type Testimonial = {
   quote: string;
@@ -42,7 +42,7 @@ export function HomeTestimonials() {
             </WordsStagger>
           </h2>
 
-          <ul className="mt-16 grid gap-14 md:mt-24 md:grid-cols-3 md:gap-0">
+          <ul className="mt-16 grid gap-14 md:mt-24 md:grid-cols-2 md:gap-x-0 md:gap-y-24">
             {items.map((item, index) => {
               const Icon = icons[index % icons.length];
 
@@ -53,7 +53,7 @@ export function HomeTestimonials() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "0px 0px -10% 0px" }}
                   transition={{ duration: 0.8, ease, delay: index * 0.12 }}
-                  className="border-t border-foreground/15 pt-10 md:border-l md:border-t-0 md:px-10 md:pt-0 md:first:border-l-0 md:first:pl-0 md:last:pr-0"
+                  className="border-t border-foreground/15 pt-10 md:border-t-0 md:pt-0 md:odd:pr-12 md:even:border-l md:even:pl-12"
                 >
                   <figure className="flex h-full flex-col">
                     <span className="flex size-12 items-center justify-center rounded-full bg-primary/10 text-primary md:size-14">
