@@ -24,7 +24,7 @@ export function RichTextRenderer({
           'p', 'strong', 'em', 'u', 'code', 'pre',
           'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
           'ul', 'ol', 'li', 'blockquote', 'a', 'br',
-          'img', 'video', 'hr'
+          'img', 'video', 'hr', 'div'
         ],
         ALLOWED_ATTR: [
           'href', 'target', 'rel', 'src', 'alt', 'width',
@@ -56,6 +56,8 @@ export function RichTextRenderer({
     [&_a]:text-primary [&_a]:hover:underline [&_a]:transition-colors [&_a]:duration-300
     [&_img]:rounded-xl [&_img]:max-w-full [&_img]:h-auto [&_img]:my-6 [&_img:not([width])]:w-full
     [&_video]:rounded-xl [&_video]:w-full [&_video]:h-auto [&_video]:my-6
+    [&_[data-columns]]:my-6 [&_[data-columns]]:grid [&_[data-columns]]:gap-x-4 [&_[data-columns]]:gap-y-6 sm:[&_[data-columns]]:grid-cols-2
+    [&_[data-column]_:is(img,video)]:my-0 [&_[data-column]_:is(img,video)]:mb-4 [&_[data-column]_:is(img,video)]:aspect-[4/3] [&_[data-column]_:is(img,video)]:w-full [&_[data-column]_:is(img,video)]:object-cover
     [&_hr]:border-beige/30 [&_hr]:my-10
   `;
 

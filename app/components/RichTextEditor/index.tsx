@@ -8,7 +8,8 @@ import Link from "@tiptap/extension-link";
 import { toast } from "sonner";
 import { ResizableImage } from "./ResizableImage";
 import { Video } from "./Video";
-import { BoldIcon, CodeIcon, Heading2Icon, Heading3Icon, ImageIcon, ItalicIcon, LinkIcon, ListIcon, ListOrderedIcon, MinusIcon, PilcrowIcon, QuoteIcon } from "lucide-react";
+import { Column, Columns, toggleColumns } from "./Columns";
+import { BoldIcon, CodeIcon, Columns2Icon, Heading2Icon, Heading3Icon, ImageIcon, ItalicIcon, LinkIcon, ListIcon, ListOrderedIcon, MinusIcon, PilcrowIcon, QuoteIcon } from "lucide-react";
 
 interface RichTextEditorProps {
   content: string;
@@ -38,6 +39,8 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
         },
       }),
       Video,
+      Columns,
+      Column,
     ],
     content,
     immediatelyRender: false,
@@ -86,11 +89,13 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
     onClick,
     isActive,
     disabled,
+    label,
     children
   }: {
     onClick: () => void;
     isActive?: boolean;
     disabled?: boolean;
+    label?: string;
     children: React.ReactNode
   }) => (
     <button
@@ -98,6 +103,8 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
       onClick={onClick}
       disabled={disabled}
       aria-pressed={isActive}
+      aria-label={label}
+      title={label}
       className={`grid size-9 place-items-center rounded-full transition-colors duration-200 disabled:cursor-not-allowed disabled:opacity-30 ${
         isActive ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:bg-secondary hover:text-foreground"
       }`}
@@ -193,6 +200,14 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
               <ImageIcon className="h-4 w-4" />
             </MenuButton>
           )}
+
+          <MenuButton
+            onClick={() => toggleColumns(editor)}
+            isActive={editor.isActive("columns")}
+            label="Lado a lado"
+          >
+            <Columns2Icon className="h-4 w-4" />
+          </MenuButton>
         </div>
       </div>
 
@@ -231,6 +246,7 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
             [&_.ProseMirror_code]:text-primary
             [&_.ProseMirror_ul]:list-disc
             [&_.ProseMirror_ul]:pl-6 [&_.ProseMirror_li]:mb-1 [&_.ProseMirror_a]:text-primary [&_.ProseMirror_a]:underline [&_.ProseMirror_img]:rounded-xl [&_.ProseMirror_video]:my-6 [&_.ProseMirror_video]:w-full [&_.ProseMirror_video]:rounded-xl
+            [&_[data-columns]]:my-6 [&_[data-columns]]:grid [&_[data-columns]]:grid-cols-2 [&_[data-columns]]:gap-3 [&_[data-column]]:min-w-0 [&_[data-column]]:rounded-xl [&_[data-column]]:border [&_[data-column]]:border-dashed [&_[data-column]]:border-border [&_[data-column]]:p-2 [&_[data-column]_video]:!my-0
             [&_.ProseMirror_ol]:list-decimal
             [&_.ProseMirror_ol]:pl-6
             [&_.ProseMirror_hr]:border-border
