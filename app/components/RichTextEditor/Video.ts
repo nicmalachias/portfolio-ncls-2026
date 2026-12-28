@@ -1,6 +1,6 @@
 import { Node, mergeAttributes } from "@tiptap/react";
 
-/** Vídeo curto que toca sozinho, sem som e em loop, com os controles para pausar. */
+/** Vídeo curto que toca sozinho, sem som e em loop, sem controles. */
 export const Video = Node.create({
   name: "video",
   group: "block",
@@ -19,7 +19,6 @@ export const Video = Node.create({
     return [
       "video",
       mergeAttributes(HTMLAttributes, {
-        controls: "",
         autoplay: "",
         muted: "",
         loop: "",

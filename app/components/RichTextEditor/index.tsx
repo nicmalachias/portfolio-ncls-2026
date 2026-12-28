@@ -29,9 +29,6 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
       }),
       Link.configure({
         openOnClick: false,
-        HTMLAttributes: {
-          class: "text-primary hover:underline",
-        },
       }),
       ResizableImage.configure({
         HTMLAttributes: {
@@ -44,6 +41,7 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
     ],
     content,
     immediatelyRender: false,
+    editorProps: { attributes: { class: "rich-text" } },
     onUpdate: ({ editor }) => {
       onChange(editor.getHTML());
     },
@@ -236,21 +234,9 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
             [&_.ProseMirror]:text-foreground
             [&_.ProseMirror]:text-base
             [&_.ProseMirror]:leading-relaxed
-            [&_.ProseMirror_p]:mb-3
-            [&_.ProseMirror_h1]:text-primary [&_.ProseMirror_h1]:text-3xl [&_.ProseMirror_h1]:font-semibold [&_.ProseMirror_h1]:mb-4 [&_.ProseMirror_h1]:mt-2
-            [&_.ProseMirror_h2]:font-display [&_.ProseMirror_h2]:text-3xl [&_.ProseMirror_h2]:leading-tight [&_.ProseMirror_h2]:font-normal [&_.ProseMirror_h2]:mb-3 [&_.ProseMirror_h2]:mt-6
-            [&_.ProseMirror_h3]:text-primary [&_.ProseMirror_h3]:text-lg [&_.ProseMirror_h3]:font-medium [&_.ProseMirror_h3]:mb-2 [&_.ProseMirror_h3]:mt-4
-            [&_.ProseMirror_strong]:font-semibold
-            [&_.ProseMirror_blockquote]:border-l-2 [&_.ProseMirror_blockquote]:border-primary [&_.ProseMirror_blockquote]:pl-4 [&_.ProseMirror_blockquote]:italic [&_.ProseMirror_blockquote]:text-muted-foreground
-            [&_.ProseMirror_code]:bg-secondary [&_.ProseMirror_code]:rounded [&_.ProseMirror_code]:px-1
-            [&_.ProseMirror_code]:text-primary
-            [&_.ProseMirror_ul]:list-disc
-            [&_.ProseMirror_ul]:pl-6 [&_.ProseMirror_li]:mb-1 [&_.ProseMirror_a]:text-primary [&_.ProseMirror_a]:underline [&_.ProseMirror_img]:rounded-xl [&_.ProseMirror_video]:my-6 [&_.ProseMirror_video]:w-full [&_.ProseMirror_video]:rounded-xl
-            [&_[data-columns]]:my-6 [&_[data-columns]]:grid [&_[data-columns]]:grid-cols-2 [&_[data-columns]]:gap-3 [&_[data-column]]:min-w-0 [&_[data-column]]:rounded-xl [&_[data-column]]:border [&_[data-column]]:border-dashed [&_[data-column]]:border-border [&_[data-column]]:p-2 [&_[data-column]_video]:!my-0
-            [&_.ProseMirror_ol]:list-decimal
-            [&_.ProseMirror_ol]:pl-6
-            [&_.ProseMirror_hr]:border-border
-            [&_.ProseMirror_hr]:my-6"
+            [&_[data-column]]:rounded-xl [&_[data-column]]:border [&_[data-column]]:border-dashed [&_[data-column]]:border-border [&_[data-column]]:p-2
+            [&_p:empty]:!block [&_img]:!my-0 [&_span:has(>img)]:my-6 [&_[data-column]_span:has(>img)]:!mt-0
+            [&_:is(video,span:has(>img))+p:has(>em:only-child)]:text-sm [&_:is(video,span:has(>img))+p:has(>em:only-child)]:text-muted-foreground"
         />
       </div>
     </div>
