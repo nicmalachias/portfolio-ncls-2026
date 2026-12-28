@@ -2,10 +2,8 @@
 
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { BsX, BsGithub } from "react-icons/bs";
-import { FaLinkedinIn } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Mail, X } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/app/components/ui/brand-icons";
 import { useTranslations } from "next-intl";
 import { Link } from "@/app/i18n/navigation";
 
@@ -55,7 +53,7 @@ export const MenuModal = ({ isOpen, setIsOpen }: MenuModalProps) => {
                 onClick={() => setIsOpen(false)}
                 className="w-9 h-9 flex items-center justify-center rounded-full border border-beige/30 text-muted hover:text-primary hover:border-primary/40 transition-all duration-300"
               >
-                <BsX className="h-5 w-5" />
+                <X className="h-5 w-5" />
               </button>
             </div>
 
@@ -125,13 +123,13 @@ export const MenuModal = ({ isOpen, setIsOpen }: MenuModalProps) => {
                 rel="noopener noreferrer"
                 className="text-muted hover:text-primary transition-colors duration-300"
               >
-                <FaLinkedinIn className="h-5 w-5" />
+                <LinkedinIcon className="h-5 w-5" />
               </a>
               <a
                 href="mailto:nicmalachias@gmail.com"
                 className="text-muted hover:text-primary transition-colors duration-300"
               >
-                <HiOutlineMail className="h-5 w-5" />
+                <Mail className="h-5 w-5" />
               </a>
               <a
                 href="https://github.com/nicmalachias"
@@ -139,7 +137,7 @@ export const MenuModal = ({ isOpen, setIsOpen }: MenuModalProps) => {
                 rel="noopener noreferrer"
                 className="text-muted hover:text-primary transition-colors duration-300"
               >
-                <BsGithub className="h-5 w-5" />
+                <GithubIcon className="h-5 w-5" />
               </a>
             </motion.div>
           </motion.div>

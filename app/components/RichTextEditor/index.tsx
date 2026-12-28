@@ -7,20 +7,7 @@ import Placeholder from "@tiptap/extension-placeholder";
 import Link from "@tiptap/extension-link";
 import { toast } from "sonner";
 import { ResizableImage } from "./ResizableImage";
-import {
-  BsTypeBold,
-  BsTypeItalic,
-  BsCode,
-  BsListUl,
-  BsListOl,
-  BsChatQuote,
-  BsLink45Deg,
-  BsTextParagraph,
-  BsTypeH2,
-  BsTypeH3,
-  BsImage,
-  BsDashLg
-} from "react-icons/bs";
+import { BoldIcon, CodeIcon, Heading2Icon, Heading3Icon, ImageIcon, ItalicIcon, LinkIcon, ListIcon, ListOrderedIcon, MinusIcon, PilcrowIcon, QuoteIcon } from "lucide-react";
 
 interface RichTextEditorProps {
   content: string;
@@ -122,21 +109,21 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
             onClick={() => editor.chain().focus().toggleBold().run()}
             isActive={editor.isActive("bold")}
           >
-            <BsTypeBold className="h-4 w-4" />
+            <BoldIcon className="h-4 w-4" />
           </MenuButton>
 
           <MenuButton
             onClick={() => editor.chain().focus().toggleItalic().run()}
             isActive={editor.isActive("italic")}
           >
-            <BsTypeItalic className="h-4 w-4" />
+            <ItalicIcon className="h-4 w-4" />
           </MenuButton>
 
           <MenuButton
             onClick={() => editor.chain().focus().toggleCode().run()}
             isActive={editor.isActive("code")}
           >
-            <BsCode className="h-4 w-4" />
+            <CodeIcon className="h-4 w-4" />
           </MenuButton>
 
           <div className="mx-1.5 h-5 w-px bg-border"></div>
@@ -145,59 +132,59 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
             onClick={() => editor.chain().focus().setParagraph().run()}
             isActive={editor.isActive("paragraph")}
           >
-            <BsTextParagraph className="h-4 w-4" />
+            <PilcrowIcon className="h-4 w-4" />
           </MenuButton>
 
           <MenuButton
             onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
             isActive={editor.isActive("heading", { level: 2 })}
           >
-            <BsTypeH2 className="h-4 w-4" />
+            <Heading2Icon className="h-4 w-4" />
           </MenuButton>
 
           <MenuButton
             onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
             isActive={editor.isActive("heading", { level: 3 })}
           >
-            <BsTypeH3 className="h-4 w-4" />
+            <Heading3Icon className="h-4 w-4" />
           </MenuButton>
 
           <MenuButton
             onClick={() => editor.chain().focus().toggleBulletList().run()}
             isActive={editor.isActive("bulletList")}
           >
-            <BsListUl className="h-4 w-4" />
+            <ListIcon className="h-4 w-4" />
           </MenuButton>
 
           <MenuButton
             onClick={() => editor.chain().focus().toggleOrderedList().run()}
             isActive={editor.isActive("orderedList")}
           >
-            <BsListOl className="h-4 w-4" />
+            <ListOrderedIcon className="h-4 w-4" />
           </MenuButton>
 
           <MenuButton
             onClick={() => editor.chain().focus().toggleBlockquote().run()}
             isActive={editor.isActive("blockquote")}
           >
-            <BsChatQuote className="h-4 w-4" />
+            <QuoteIcon className="h-4 w-4" />
           </MenuButton>
 
           <div className="w-px h-6 bg-beige/30 mx-1"></div>
 
           <MenuButton onClick={addLink}>
-            <BsLink45Deg className="h-4 w-4" />
+            <LinkIcon className="h-4 w-4" />
           </MenuButton>
 
           <MenuButton
             onClick={() => editor.chain().focus().setHorizontalRule().run()}
           >
-            <BsDashLg className="h-4 w-4" />
+            <MinusIcon className="h-4 w-4" />
           </MenuButton>
 
           {onImageUpload && (
             <MenuButton onClick={handleImageButtonClick}>
-              <BsImage className="h-4 w-4" />
+              <ImageIcon className="h-4 w-4" />
             </MenuButton>
           )}
         </div>

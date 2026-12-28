@@ -11,8 +11,7 @@ import { Button } from "@/app/components/ui/button";
 import { ProgressiveBlur } from "@/app/components/ui/skiper-ui/progressive-blur";
 import { useTheme } from "@/app/hooks/useTheme";
 
-import { ArrowUpRight, Moon, Sun } from "lucide-react";
-import { HiOutlineMenuAlt4 } from "react-icons/hi";
+import { ArrowUpRight, Menu, Moon, Sun } from "lucide-react";
 import { transition } from "@/app/utils/Animations";
 
 export const Header = () => {
@@ -152,7 +151,7 @@ export const Header = () => {
               aria-label="Menu"
               className="size-10 rounded-full lg:hidden"
             >
-              <HiOutlineMenuAlt4 className="size-5" />
+              <Menu className="size-5" />
             </Button>
           </div>
         </div>

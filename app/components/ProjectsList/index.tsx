@@ -5,7 +5,7 @@ import { collection, getDocs } from "firebase/firestore";
 import { motion } from "framer-motion";
 import { useTranslations } from "next-intl";
 import { Link } from "@/app/i18n/navigation";
-import { BsArrowUpRight } from "react-icons/bs";
+import { ArrowUpRight } from "lucide-react";
 import { db } from "../../lib/firebase";
 import { StaggerContainer, fadeInUp } from "../../utils/Animations";
 import { ProjectCard } from "./ProjectCard";
@@ -125,7 +125,7 @@ export function ProjectsList() {
         >
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/10 to-transparent transform -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
           <span className="relative z-10">{t("cta")}</span>
-          <BsArrowUpRight className="w-6 h-6 relative z-10 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
+          <ArrowUpRight className="w-6 h-6 relative z-10 transform group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform duration-300" />
         </Link>
       </motion.div>
     </section>

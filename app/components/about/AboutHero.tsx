@@ -3,9 +3,8 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { BsGithub } from "react-icons/bs";
-import { FaLinkedinIn } from "react-icons/fa";
-import { HiOutlineMail } from "react-icons/hi";
+import { Mail } from "lucide-react";
+import { GithubIcon, LinkedinIcon } from "@/app/components/ui/brand-icons";
 import { useTranslations } from "next-intl";
 import { DotGrid, Rings } from "@/app/components/home/Decor";
 import { Button } from "@/app/components/ui/button";
@@ -14,9 +13,9 @@ import AboutImage from "@/public/images/about.jpg";
 import { ease, socials, stats } from "./data";
 
 const socialIcons: Record<string, React.ReactNode> = {
-  LinkedIn: <FaLinkedinIn aria-hidden="true" />,
-  "E-mail": <HiOutlineMail aria-hidden="true" />,
-  GitHub: <BsGithub aria-hidden="true" />,
+  LinkedIn: <LinkedinIcon aria-hidden="true" />,
+  "E-mail": <Mail aria-hidden="true" />,
+  GitHub: <GithubIcon aria-hidden="true" />,
 };
 
 type StatKey = "stats.experience" | "stats.projects" | "stats.companies";

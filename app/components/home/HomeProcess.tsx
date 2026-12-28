@@ -1,8 +1,7 @@
 "use client";
 
 import { motion, MotionConfig } from "framer-motion";
-import { BezierCurve, Code, PencilSimpleLine } from "@phosphor-icons/react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Code, PenLine, Spline } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { Link } from "@/app/i18n/navigation";
 import { Button } from "@/app/components/ui/button";
@@ -10,8 +9,8 @@ import { WordsStagger } from "@/app/components/ui/words-stagger";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 const steps = [
-  { key: "sketch", Icon: PencilSimpleLine },
-  { key: "design", Icon: BezierCurve },
+  { key: "sketch", Icon: PenLine },
+  { key: "design", Icon: Spline },
   { key: "code", Icon: Code },
 ] as const;
 
@@ -48,7 +47,7 @@ export function HomeProcess() {
             >
               <div className="flex items-center gap-5 md:col-span-6 md:gap-7">
                 <span className="flex size-14 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-primary-foreground md:size-20">
-                  <Icon aria-hidden="true" weight="duotone" className="size-7 md:size-9" />
+                  <Icon aria-hidden="true" strokeWidth={1.5} className="size-7 md:size-9" />
                 </span>
                 <h3 className="font-display text-[clamp(2.25rem,5vw,4.5rem)] leading-none tracking-[-0.02em] transition-colors duration-300 group-hover:text-primary">
                   {t(`process.${key}.title`)}

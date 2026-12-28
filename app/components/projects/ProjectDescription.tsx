@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight, Globe } from "lucide-react";
-import { BsGithub } from "react-icons/bs";
+import { GithubIcon } from "@/app/components/ui/brand-icons";
 import { useLocale, useTranslations } from "next-intl";
 import { RichTextRenderer } from "@/app/components/RichTextRenderer";
 import { Button } from "@/app/components/ui/button";
@@ -63,7 +63,7 @@ export function ProjectDescription({ project }: { project: Project }) {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <BsGithub aria-hidden="true" />
+                    <GithubIcon aria-hidden="true" />
                     {t("repository")}
                   </a>
                 </Button>

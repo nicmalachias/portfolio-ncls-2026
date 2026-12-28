@@ -3,7 +3,7 @@
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { BsArrowLeft, BsArrowRight } from "react-icons/bs";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 
 interface LightboxProps {
   images: string[];
@@ -55,7 +55,7 @@ export function Lightbox({
             onNavigate(currentIndex - 1);
           }}
         >
-          <BsArrowLeft className="h-4 w-4" />
+          <ArrowLeft className="h-4 w-4" />
         </button>
       )}
 
@@ -80,7 +80,7 @@ export function Lightbox({
             onNavigate(currentIndex + 1);
           }}
         >
-          <BsArrowRight className="h-4 w-4" />
+          <ArrowRight className="h-4 w-4" />
         </button>
       )}
 

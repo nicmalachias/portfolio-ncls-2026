@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
-import { BsArrowUpRight, BsEye } from "react-icons/bs";
+import { ArrowUpRight, Eye } from "lucide-react";
 import { itemAnimation } from "@/app/utils/Animations";
 import { RichTextRenderer } from "@/app/components/RichTextRenderer";
 import type { Project } from "@/app/types/projects";
@@ -88,7 +88,7 @@ export function ProjectCard({
                 transition={{ type: "spring", stiffness: 300 }}
               >
                 <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
-                  <BsEye className="w-4 h-4 text-white" />
+                  <Eye className="w-4 h-4 text-white" />
                 </div>
               </motion.div>
             </div>
@@ -133,7 +133,7 @@ export function ProjectCard({
               >
                 <span className="text-white/80 text-sm font-medium">Ver Detalhes</span>
                 <div className="w-8 h-8 rounded-full bg-white/20 flex items-center justify-center group-hover:bg-white/30 transition-colors duration-300">
-                  <BsArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
+                  <ArrowUpRight className="w-4 h-4 text-white group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300" />
                 </div>
               </motion.div>
 

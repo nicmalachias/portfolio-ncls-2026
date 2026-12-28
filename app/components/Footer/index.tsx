@@ -1,5 +1,5 @@
-import { FaLinkedinIn } from "react-icons/fa";
 import { FileText } from "lucide-react";
+import { LinkedinIcon } from "@/app/components/ui/brand-icons";
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { RESUME_URL } from "@/app/components/home/links";
@@ -45,7 +45,7 @@ export const Footer = () => {
                 rel="noreferrer"
                 className={smallLink}
               >
-                <FaLinkedinIn aria-hidden="true" className="size-4" />
+                <LinkedinIcon aria-hidden="true" className="size-4" />
                 LinkedIn
               </a>
             </div>
