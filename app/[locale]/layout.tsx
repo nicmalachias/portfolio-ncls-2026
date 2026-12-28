@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { Header } from "../components/Header";
 import { Footer } from "../components/Footer";
+import { HtmlLang } from "../components/HtmlLang";
 import { SmoothScrollProvider } from "../components/SmoothScrollProvider";
 import { PageTransition } from "../components/PageTransition";
 import { FooterReveal } from "../components/FooterReveal";
@@ -52,6 +53,7 @@ export default async function LocaleLayout({
 
   return (
     <NextIntlClientProvider messages={messages}>
+      <HtmlLang />
       <SmoothScrollProvider>
         {/* Page layer; the pinned footer rises over it at the end of the scroll */}
         <div className="relative z-10 bg-background flex flex-col min-h-screen">
