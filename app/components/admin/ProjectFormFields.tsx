@@ -206,7 +206,7 @@ export function ProjectFormFields({
               </div>
               {isCaseStudy && (
                 <p className="text-sm text-muted-foreground">
-                  Escreva como um post: H2 e H3 separam as seções e as imagens entram no meio do texto.
+                  Escreva como um post: H2 e H3 separam as seções; imagens e vídeos curtos (MP4) entram no meio do texto.
                 </p>
               )}
               {/* Both editors stay mounted so switching tabs keeps cursor and history */}

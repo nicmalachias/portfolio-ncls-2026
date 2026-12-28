@@ -24,9 +24,12 @@ export function RichTextRenderer({
           'p', 'strong', 'em', 'u', 'code', 'pre',
           'h1', 'h2', 'h3', 'h4', 'h5', 'h6',
           'ul', 'ol', 'li', 'blockquote', 'a', 'br',
-          'img', 'hr'
+          'img', 'video', 'hr'
         ],
-        ALLOWED_ATTR: ['href', 'target', 'rel', 'src', 'alt', 'width']
+        ALLOWED_ATTR: [
+          'href', 'target', 'rel', 'src', 'alt', 'width',
+          'controls', 'autoplay', 'muted', 'loop', 'playsinline'
+        ]
       });
       setSanitizedContent(clean);
     }
@@ -52,6 +55,7 @@ export function RichTextRenderer({
     [&_blockquote]:border-l-4 [&_blockquote]:border-primary/30 [&_blockquote]:pl-4 [&_blockquote]:italic [&_blockquote]:text-muted/80 [&_blockquote]:bg-beige/5 [&_blockquote]:py-3 [&_blockquote]:rounded-r
     [&_a]:text-primary [&_a]:hover:underline [&_a]:transition-colors [&_a]:duration-300
     [&_img]:rounded-xl [&_img]:max-w-full [&_img]:h-auto [&_img]:my-6 [&_img:not([width])]:w-full
+    [&_video]:rounded-xl [&_video]:w-full [&_video]:h-auto [&_video]:my-6
     [&_hr]:border-beige/30 [&_hr]:my-10
   `;
 

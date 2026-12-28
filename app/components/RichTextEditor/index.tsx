@@ -7,6 +7,7 @@ import Placeholder from "@tiptap/extension-placeholder";
 import Link from "@tiptap/extension-link";
 import { toast } from "sonner";
 import { ResizableImage } from "./ResizableImage";
+import { Video } from "./Video";
 import { BoldIcon, CodeIcon, Heading2Icon, Heading3Icon, ImageIcon, ItalicIcon, LinkIcon, ListIcon, ListOrderedIcon, MinusIcon, PilcrowIcon, QuoteIcon } from "lucide-react";
 
 interface RichTextEditorProps {
@@ -36,6 +37,7 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
           class: "rounded-xl",
         },
       }),
+      Video,
     ],
     content,
     immediatelyRender: false,
@@ -66,13 +68,17 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
     if (!file || !onImageUpload) return;
 
     try {
-      toast.loading("Fazendo upload da imagem...", { id: "editor-image-upload" });
+      toast.loading("Fazendo upload do arquivo...", { id: "editor-image-upload" });
       const url = await onImageUpload(file);
-      editor.chain().focus().setImage({ src: url }).run();
-      toast.success("Imagem inserida!", { id: "editor-image-upload" });
+      if (file.type.startsWith("video/")) {
+        editor.chain().focus().insertContent({ type: "video", attrs: { src: url } }).run();
+      } else {
+        editor.chain().focus().setImage({ src: url }).run();
+      }
+      toast.success("Arquivo inserido!", { id: "editor-image-upload" });
     } catch (error) {
-      console.error("Erro ao inserir imagem:", error);
-      toast.error("Falha no upload da imagem.", { id: "editor-image-upload" });
+      console.error("Erro ao inserir arquivo:", error);
+      toast.error("Falha no upload do arquivo.", { id: "editor-image-upload" });
     }
   };
 
@@ -194,7 +200,7 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
         <input
           ref={fileInputRef}
           type="file"
-          accept="image/jpeg,image/png,image/webp,image/jpg"
+          accept="image/jpeg,image/png,image/webp,image/jpg,video/mp4"
           className="hidden"
           onChange={handleImageFileSelected}
         />
@@ -224,7 +230,7 @@ export function RichTextEditor({ content, onChange, placeholder = "Digite a desc
             [&_.ProseMirror_code]:bg-secondary [&_.ProseMirror_code]:rounded [&_.ProseMirror_code]:px-1
             [&_.ProseMirror_code]:text-primary
             [&_.ProseMirror_ul]:list-disc
-            [&_.ProseMirror_ul]:pl-6 [&_.ProseMirror_li]:mb-1 [&_.ProseMirror_a]:text-primary [&_.ProseMirror_a]:underline [&_.ProseMirror_img]:rounded-xl
+            [&_.ProseMirror_ul]:pl-6 [&_.ProseMirror_li]:mb-1 [&_.ProseMirror_a]:text-primary [&_.ProseMirror_a]:underline [&_.ProseMirror_img]:rounded-xl [&_.ProseMirror_video]:my-6 [&_.ProseMirror_video]:w-full [&_.ProseMirror_video]:rounded-xl
             [&_.ProseMirror_ol]:list-decimal
             [&_.ProseMirror_ol]:pl-6
             [&_.ProseMirror_hr]:border-border
