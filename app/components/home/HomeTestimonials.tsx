@@ -10,7 +10,7 @@ import { WordsStagger } from "@/app/components/ui/words-stagger";
 const ease = [0.16, 1, 0.3, 1] as const;
 
 /** One icon per testimonial, in the same order as the messages file. */
-const icons = [Sparkles, Code, Zap, Handshake] as const;
+const icons = [Handshake, Sparkles, Code, Zap] as const;
 
 type Testimonial = {
   quote: string;
