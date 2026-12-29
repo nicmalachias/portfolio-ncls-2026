@@ -7,6 +7,12 @@ import { useLenis } from "@/app/components/SmoothScrollProvider";
 // Plays once per full page load; coming back to the home page by link skips it.
 let played = false;
 
+// Set before first paint by the inline script in app/layout.tsx, on browsers
+// that have already seen the preloader; globals.css hides the curtain with it.
+const introSeen = () =>
+  typeof document !== "undefined" &&
+  "introSeen" in document.documentElement.dataset;
+
 const HOLD_MS = 1000;
 const COLUMNS = 5;
 const ease = [0.76, 0, 0.24, 1] as const;
@@ -14,7 +20,7 @@ const easeOut = [0.16, 1, 0.3, 1] as const;
 
 /** Seconds the hero should wait before animating in. */
 export function getIntroDelay() {
-  return played ? 0.1 : HOLD_MS / 1000 + 0.25;
+  return played || introSeen() ? 0.1 : HOLD_MS / 1000 + 0.25;
 }
 
 export function Preloader() {
@@ -24,12 +30,13 @@ export function Preloader() {
   useEffect(() => {
     if (played) return;
 
-    // With reduced motion the curtain is dropped at once and the page is never locked.
-    const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    // On later visits and with reduced motion the curtain is dropped at once and
+    // the page is never locked.
+    const skip =
+      introSeen() ||
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const lenis = lenisRef?.current;
-    if (!reduced) {
+    if (!skip) {
       lenis?.stop();
       document.documentElement.style.overflow = "hidden";
     }
@@ -41,10 +48,15 @@ export function Preloader() {
     const timer = window.setTimeout(
       () => {
         played = true;
+        try {
+          localStorage.setItem("intro-seen", "1");
+        } catch {
+          // Storage blocked: the preloader just plays again next time
+        }
         setShow(false);
         release();
       },
-      reduced ? 0 : HOLD_MS,
+      skip ? 0 : HOLD_MS,
     );
     return () => {
       window.clearTimeout(timer);
@@ -59,7 +71,7 @@ export function Preloader() {
           key="preloader"
           role="status"
           aria-label="Carregando"
-          className="fixed inset-0 z-[100] text-[#F4EEE6]"
+          className="preloader fixed inset-0 z-[100] text-[#F4EEE6]"
           initial="hidden"
           animate="shown"
           exit="leave"

@@ -76,7 +76,7 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const wrapper = wrapperRef.current;
     if (!wrapper) return;
-    // Only when the route really changed: never on the first load
+    // Only when the route really changed: the first load is handled in globals.css
     if (lastPathname.current === pathname) return;
     lastPathname.current = pathname;
     wrapper.style.transition = "none";
@@ -88,5 +88,5 @@ export function PageTransition({ children }: { children: React.ReactNode }) {
     return () => cancelAnimationFrame(frame);
   }, [pathname]);
 
-  return <div ref={wrapperRef}>{children}</div>;
+  return <div ref={wrapperRef} className="page-transition">{children}</div>;
 }

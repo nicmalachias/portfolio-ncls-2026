@@ -37,6 +37,12 @@ export default async function RootLayout({
       <body
         className={`${odasans.variable} ${bricolage.variable} ${instrument.variable} antialiased`}
       >
+        {/* Runs before first paint, so returning visitors never see the preloader flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("intro-seen"))document.documentElement.dataset.introSeen=""}catch{}`,
+          }}
+        />
         {children}
         <Toaster position="top-right" expand={true} closeButton />
       </body>
